@@ -334,7 +334,7 @@
     .send-btn:hover { transform: scale(1.08) rotate(-6deg); }
 
     .popover {
-      position: absolute; top: calc(100% + 12px); left: 0; min-width: 260px; background: #fff;
+      position: absolute; top: calc(100% + 12px); left: 0; min-width: 270px; background: #fff;
       border-radius: 18px; box-shadow: 0 20px 50px rgba(80,45,40,.18); padding: 12px; z-index: 40; display: none;
     }
     .popover.open { display: block; }
@@ -755,11 +755,11 @@
         </div>
         <div class="search-field" data-pop="format">
           <div class="field-top"><span>📄</span><span>Định dạng</span></div>
-          <div class="field-sub" id="subFormat">Tất cả tệp</div>
+          <div class="field-sub" id="subFormat">Xem chi tiết</div>
         </div>
         <div class="search-field" data-pop="student">
           <div class="field-top"><span>👩‍🎓</span><span>Sinh viên</span></div>
-          <div class="field-sub">K70 LHB · Nhóm 27</div>
+          <div class="field-sub">QHX9 · Nhóm 27</div>
         </div>
         <button class="send-btn" type="submit" aria-label="Lọc danh mục">➤</button>
 
@@ -768,20 +768,17 @@
           <button type="button" class="pop-opt" data-scope="infra">Hạ tầng &amp; Khai thác (1.4, 2.4)</button>
           <button type="button" class="pop-opt" data-scope="collab">Prompt &amp; Hợp tác (3.4, 4.4)</button>
           <button type="button" class="pop-opt" data-scope="ai">Sáng tạo &amp; Đạo đức AI (5.4, 6.4)</button>
+          <button type="button" class="pop-opt" data-scope="lesson-54">Bài 5.4 · Sáng tạo nội dung AI</button>
+          <button type="button" class="pop-opt" data-scope="lesson-64">Bài 6.4 · AI có trách nhiệm</button>
         </div>
 
         <div class="popover" id="popCourse" style="left:24%;">
           <button type="button" class="pop-opt selected" data-course="all">VNU1001 · Nhập môn Công nghệ số</button>
-          <button type="button" class="pop-opt" data-course="search-ai">Nhóm kỹ năng: Tìm kiếm &amp; AI</button>
-          <button type="button" class="pop-opt" data-course="data">Nhóm kỹ năng: Xử lý dữ liệu</button>
-          <button type="button" class="pop-opt" data-course="design">Nhóm kỹ năng: Thiết kế &amp; Học thuật</button>
         </div>
 
         <div class="popover" id="popFormat" style="right:90px; left:auto;">
-          <button type="button" class="pop-opt selected" data-fmt="all">Tất cả tệp</button>
-          <button type="button" class="pop-opt" data-fmt="detail">Xem chi tiết</button>
-          <button type="button" class="pop-opt" data-fmt="pdf">Tệp PDF gốc (.pdf)</button>
-          <button type="button" class="pop-opt" data-fmt="evidence">Minh chứng</button>
+          <button type="button" class="pop-opt selected" data-fmt="detail">Xem chi tiết</button>
+          <button type="button" class="pop-opt" data-fmt="pdf">Xem PDF</button>
         </div>
       </form>
     </section>
@@ -795,7 +792,7 @@
           <div class="profile-kicker">MSSV: 25031726 · VNU1001 (3 tín chỉ)</div>
           <h1 class="profile-name">Phạm Thu Trâm</h1>
           <p class="profile-bio">
-            Sinh viên ngành Quản trị Dịch vụ Du lịch và Lữ hành, Trường Đại học Khoa học Xã hội và Nhân văn – ĐHQGHN (K70 LHB, Nhóm 27). Portfolio lưu trữ trọn vẹn 6 bài thực hành (1.4–6.4), minh chứng dự án Tour 1 ngày ở Hồ Gươm và định hướng ứng dụng AI có trách nhiệm.
+            Sinh viên ngành Quản trị Dịch vụ Du lịch và Lữ hành, Trường Đại học Khoa học Xã hội và Nhân văn – ĐHQGHN (QHX9, Nhóm 27). Portfolio lưu trữ trọn vẹn 6 bài thực hành (1.4–6.4), minh chứng dự án Tour 1 ngày ở Hồ Gươm và định hướng ứng dụng AI có trách nhiệm.
           </p>
         </div>
         <div class="profile-quote-card">
@@ -960,7 +957,7 @@
 
     const LESSONS = [
       {
-        id: "1.4", stop: "STOP 01", scope: "infra", courseGroup: "data", tag: "Hạ tầng & Quản trị tệp",
+        id: "1.4", stop: "STOP 01", scope: "infra", courseGroup: "all", tag: "Hạ tầng & Quản trị tệp",
         title: "Bài 1.4: Thao tác cơ bản với tệp tin và thư mục",
         area: "File Explorer · ThucHanh_PhamThuTram",
         pdf: "1.4. Thao tác cơ bản với tệp tin và thư mục.pdf",
@@ -978,7 +975,7 @@
         role: "Hạ tầng quản trị tệp tin bài bản là nền tảng đầu tiên giúp lưu trữ, phân loại minh chứng và triển khai mượt mà cả 5 bài thực hành tiếp theo."
       },
       {
-        id: "2.4", stop: "STOP 02", scope: "infra", courseGroup: "search-ai", tag: "Khai thác Tri thức",
+        id: "2.4", stop: "STOP 02", scope: "infra", courseGroup: "all", tag: "Khai thác Tri thức",
         title: "Bài 2.4: Tìm kiếm và đánh giá thông tin học thuật",
         area: "Du lịch bền vững 2017–2026",
         pdf: "2.4. Tìm kiếm và đánh giá thông tin học thuật.pdf",
@@ -996,7 +993,7 @@
         role: "Cung cấp nguồn tri thức học thuật đáng tin cậy để phục vụ thiết kế prompt ở Bài 3.4 và xây dựng nội dung Infographic ở Bài 5.4."
       },
       {
-        id: "3.4", stop: "STOP 03", scope: "collab", courseGroup: "search-ai", tag: "Giao tiếp Kỹ thuật số",
+        id: "3.4", stop: "STOP 03", scope: "collab", courseGroup: "all", tag: "Giao tiếp Kỹ thuật số",
         title: "Bài 3.4: Viết Prompt hiệu quả cho các tác vụ học tập (Đối chiếu: Tổng quan về trí tuệ nhân tạo / Prompt Engineering)",
         area: "Scaffolding · 7 Nguyên tắc",
         pdf: "3.4.Viết Prompt hiệu quả cho các tác vụ học tập.pdf",
@@ -1014,12 +1011,12 @@
         role: "Kỹ năng viết prompt hiệu quả đóng vai trò là ‘ngôn ngữ giao tiếp’ chuẩn mực, giúp làm chủ công cụ AI tạo sinh trong dự án nhóm và sáng tạo truyền thông."
       },
       {
-        id: "4.4", stop: "STOP 04", scope: "collab", courseGroup: "design", tag: "Phối hợp & Quản trị",
+        id: "4.4", stop: "STOP 04", scope: "collab", courseGroup: "all", tag: "Phối hợp & Quản trị",
         title: "Bài 4.4: Công cụ hợp tác trực tuyến cho dự án nhóm",
         area: "Tour 1 ngày ở Hồ Gươm · Nhóm 27",
         pdf: "4.4 Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm.pdf",
         img: asset("1798092574469_2140078482288364474_1812716704907940897_2fccafc1c6606f30e54bf41a5ec00036.jpg"),
-        objective: "Điều phối nhóm 5 thành viên (Nhóm 27 – QHX 9, 10–15/11/2026) thiết kế Tour 1 ngày ở Hồ Gươm thông qua bộ công cụ làm việc cộng tác số.",
+        objective: "Điều phối nhóm 5 thành viên (Nhóm 27 – QHX9, 10–15/11/2026) thiết kế Tour 1 ngày ở Hồ Gươm thông qua bộ công cụ làm việc cộng tác số.",
         secDesc: "Phân bổ công cụ số theo từng giai đoạn triển khai dự án của Nhóm 27.",
         tableHead: ["Công cụ sử dụng", "Mục đích trong dự án", "Vai trò nhóm trưởng", "Sản phẩm / Minh chứng"],
         tableRows: [
@@ -1032,7 +1029,7 @@
         role: "Kết nối kỹ năng cá nhân thành năng lực làm việc nhóm chuyên ngành Lữ hành trong môi trường cộng tác trực tuyến."
       },
       {
-        id: "5.4", stop: "STOP 05", scope: "ai", courseGroup: "design", tag: "Sáng tạo Truyền thông",
+        id: "5.4", stop: "STOP 05", scope: "ai", courseGroup: "all", tag: "Sáng tạo Truyền thông",
         title: "Bài 5.4: Sử dụng AI tạo sinh hỗ trợ sáng tạo nội dung",
         area: "Travel Green – Live Better",
         pdf: "5.4.Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung.pdf",
@@ -1050,7 +1047,7 @@
         role: "Chuyển hóa kiến thức nghiên cứu khô khan thành sản phẩm truyền thông trực quan có sức lan tỏa trong lĩnh vực du lịch."
       },
       {
-        id: "6.4", stop: "STOP 06", scope: "ai", courseGroup: "search-ai", tag: "Đạo đức & Chính sách",
+        id: "6.4", stop: "STOP 06", scope: "ai", courseGroup: "all", tag: "Đạo đức & Chính sách",
         title: "Bài 6.4: Sử dụng AI có trách nhiệm trong học tập & nghiên cứu",
         area: "QĐ 3499/QĐ-ĐHQGHN · USSH 2025",
         pdf: "6.4. Sử dụng AI có trách nhiệm trong học tập và nghiên cứu.pdf",
@@ -1198,7 +1195,7 @@
     }, { passive: true });
 
     // FILTERS
-    let filterScope = "all", filterCourse = "all", filterFormat = "all";
+    let filterScope = "all", filterCourse = "all", filterFormat = "detail";
     function closePops() { document.querySelectorAll(".popover").forEach(p => p.classList.remove("open")); }
     document.querySelectorAll(".search-field[data-pop]").forEach(f => {
       f.addEventListener("click", e => {
@@ -1220,6 +1217,7 @@
         document.querySelectorAll("#popScope .pop-opt").forEach(x => x.classList.remove("selected"));
         btn.classList.add("selected");
         renderCards();
+        closePops();
       };
     });
     document.querySelectorAll("#popCourse .pop-opt").forEach(btn => {
@@ -1229,6 +1227,7 @@
         document.querySelectorAll("#popCourse .pop-opt").forEach(x => x.classList.remove("selected"));
         btn.classList.add("selected");
         renderCards();
+        closePops();
       };
     });
     document.querySelectorAll("#popFormat .pop-opt").forEach(btn => {
@@ -1238,14 +1237,18 @@
         document.querySelectorAll("#popFormat .pop-opt").forEach(x => x.classList.remove("selected"));
         btn.classList.add("selected");
         renderCards();
+        closePops();
       };
     });
 
     document.getElementById("resetFilterBtn").onclick = () => {
-      filterScope = "all"; filterCourse = "all"; filterFormat = "all";
+      filterScope = "all"; filterCourse = "all"; filterFormat = "detail";
       document.getElementById("subScope").textContent = "Tất cả (6 bài)";
       document.getElementById("subCourse").textContent = "VNU1001 · Nhập môn Công nghệ số";
-      document.getElementById("subFormat").textContent = "Tất cả tệp";
+      document.getElementById("subFormat").textContent = "Xem chi tiết";
+      document.querySelectorAll("#popScope .pop-opt").forEach((x, i) => x.classList.toggle("selected", i === 0));
+      document.querySelectorAll("#popCourse .pop-opt").forEach((x, i) => x.classList.toggle("selected", i === 0));
+      document.querySelectorAll("#popFormat .pop-opt").forEach((x, i) => x.classList.toggle("selected", i === 0));
       renderCards();
     };
 
@@ -1258,6 +1261,8 @@
     function renderCards() {
       grid.innerHTML = "";
       const list = LESSONS.filter(item => {
+        if (filterScope === "lesson-54") return item.id === "5.4";
+        if (filterScope === "lesson-64") return item.id === "6.4";
         const okScope = filterScope === "all" || item.scope === filterScope;
         const okCourse = filterCourse === "all" || item.courseGroup === filterCourse;
         return okScope && okCourse;
@@ -1266,6 +1271,7 @@
         const card = document.createElement("article");
         card.className = "card";
         card.style.transitionDelay = `${(idx % 3) * 90}ms`;
+        const modeLabel = filterFormat === "pdf" ? "Mở PDF" : "PDF gốc";
         card.innerHTML = `
           <img class="card-photo" src="${item.img}" alt="" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';" />
           <div class="price-pill">${item.stop} · ${item.tag}</div>
@@ -1273,7 +1279,7 @@
           <div class="card-meta">
             <div class="card-title">Bài ${item.id}: ${item.title.split(": ")[1].split(" (")[0]}</div>
             <div class="card-sub">📍 ${item.area}</div>
-            <div class="card-foot"><span class="stars">★★★★★</span><span>PDF gốc</span></div>
+            <div class="card-foot"><span class="stars">★★★★★</span><span>${modeLabel}</span></div>
           </div>`;
         const heart = card.querySelector(".heart-btn");
         heart.onclick = e => {
@@ -1284,7 +1290,17 @@
           heart.classList.add("pop");
           setTimeout(() => heart.classList.remove("pop"), 260);
         };
-        card.onclick = () => openDetail(LESSONS.indexOf(item));
+        card.onclick = () => {
+          const idxLesson = LESSONS.indexOf(item);
+          openDetail(idxLesson);
+          if (filterFormat === "pdf") {
+            const toggleBtn = document.getElementById("dPdfToggle");
+            const wrap = document.getElementById("dPdfFrameWrap");
+            if (toggleBtn && wrap && !wrap.classList.contains("open")) {
+              toggleBtn.click();
+            }
+          }
+        };
         grid.appendChild(card);
         obs.observe(card);
         requestAnimationFrame(() => card.classList.add("visible"));
