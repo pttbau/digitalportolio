@@ -63,14 +63,15 @@
       display: flex; flex-direction: column; justify-content: center; align-items: center;
       background: #18121c;
       overflow: hidden;
-      transition: clip-path 1.4s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.8s ease;
-      clip-path: circle(75% at 50% 50%);
+      will-change: clip-path, opacity;
+      transition: clip-path 1.05s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+      clip-path: circle(80% at 50% 50%);
     }
     .reverie-video {
       position: absolute; inset: 0; width: 100%; height: 100%;
       object-fit: cover; object-position: center;
       filter: brightness(0.55) saturate(1.18);
-      transform: scale(1.03);
+      transform: scale(1.02);
       pointer-events: none;
     }
     .reverie-overlay {
@@ -82,8 +83,9 @@
       position: relative; width: min(1120px, 90vw);
       display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px;
       align-items: center; z-index: 2; color: #fff;
-      transform: scale(1);
-      transition: transform 1.3s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.7s ease;
+      will-change: transform, opacity;
+      transform: translate3d(0, 0, 0) scale(1);
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
     }
     .reverie-aperture {
       position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
@@ -153,7 +155,7 @@
     }
     .reverie-btn:hover { background: #fff; color: #18121c; transform: translateX(-50%) scale(1.05); }
     .reverie-intro.leaving { clip-path: circle(0% at 50% 50%); opacity: 0; pointer-events: none; }
-    .reverie-intro.leaving .reverie-portal-frame { transform: scale(1.4); opacity: 0; }
+    .reverie-intro.leaving .reverie-portal-frame { transform: translate3d(0, 0, 0) scale(1.22); opacity: 0; }
     .reverie-intro.done { display: none !important; }
 
     /* NAV BAR */
@@ -210,7 +212,7 @@
     .slide-media { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
     .slide-tint {
       position: absolute; inset: 0; pointer-events: none;
-      background: linear-gradient(180deg, rgba(42,28,34,.58) 0%, rgba(84,64,74,.24) 32%, rgba(29,26,28,.22) 72%, rgba(247,217,198,.62) 100%);
+      background: linear-gradient(180deg, rgba(42,28,34,.58) 0%, rgba(84,64,74,.24) 32%, rgba(29,26,28,.22) 72%, rgba(247,217,198,.52) 100%);
     }
     .slide-title {
       position: absolute; left: 2.6vw; top: calc(74px + 3.2vh);
@@ -237,7 +239,7 @@
 
     /* VOLUMETRIC CLOUDS */
     .cloud-bank {
-      position: absolute; left: -4%; right: -4%; bottom: -6%; height: 78%; z-index: 7; pointer-events: none;
+      position: absolute; left: -2%; right: -2%; bottom: -3%; height: 45%; z-index: 7; pointer-events: none;
       will-change: transform;
     }
     .cloud-copy {
@@ -262,8 +264,8 @@
       mask-image: linear-gradient(to top, transparent 0%, #000 45%);
     }
     .bottom-fade {
-      position: absolute; left: 0; right: 0; bottom: 0; height: 46%; z-index: 8; pointer-events: none;
-      background: linear-gradient(180deg, rgba(247,217,198,0) 0%, rgba(247,217,198,.48) 45%, rgba(247,217,198,.92) 82%, var(--bg-top) 100%);
+      position: absolute; left: 0; right: 0; bottom: 0; height: 34%; z-index: 8; pointer-events: none;
+      background: linear-gradient(180deg, rgba(247,217,198,0) 0%, rgba(247,217,198,.42) 48%, rgba(247,217,198,.9) 84%, var(--bg-top) 100%);
     }
 
     /* RAIL INTERACTION */
@@ -304,7 +306,7 @@
     .search-wrap {
       position: absolute; left: 50%; bottom: calc(18vh + 2px); transform: translate(-50%, 30px);
       width: min(980px, calc(100% - 40px)); min-height: 90px; border-radius: 26px;
-      background: rgba(255,255,255,.92); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      background: rgba(255,255,255,.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(255,255,255,.8);
       box-shadow: 0 18px 60px rgba(120,70,60,.18);
       z-index: 20; display: flex; align-items: center; padding: 9px 14px; gap: 6px;
@@ -377,7 +379,7 @@
     }
     .see-all:hover { background: var(--ink); color: #fff; }
 
-   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.2vw, 28px); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.2vw, 28px); }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
     .card {
       position: relative; aspect-ratio: 203 / 268; border-radius: 12px; overflow: hidden;
@@ -437,9 +439,7 @@
     .evidence-item img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
     .detail-notes { list-style: disc; padding-left: 18px; color: var(--muted); font-size: 14px; line-height: 1.7; margin-top: 10px; }
 
-    /* ============================================================
-       PROJECT DETAIL VIEW — FULL TEXT, TABLE & PDF READER
-       ============================================================ */
+    /* PROJECT DETAIL VIEW — FULL TEXT, TABLE & PDF READER */
     .detail {
       position: fixed; inset: 0; z-index: 150;
       background: #faf9f7;
@@ -618,6 +618,7 @@
       .reverie-aperture { display: none; }
     }
     @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
       .divider, .visitors-btn { display: none; }
       .slide-title, .slide-title.two-line { font-size: 12vw; max-width: 82vw; white-space: normal; }
       .caption, .connector { display: none; }
@@ -1084,11 +1085,16 @@
       function exitIntro() {
         if (closed) return;
         closed = true;
-        intro.classList.add("leaving");
-        setTimeout(() => { intro.classList.add("done"); hero.classList.add("ready"); }, isReduced ? 200 : 1400);
+        hero.classList.add("ready");
+        requestAnimationFrame(() => {
+          intro.classList.add("leaving");
+        });
+        setTimeout(() => {
+          intro.classList.add("done");
+        }, isReduced ? 180 : 1080);
       }
       skipBtn.addEventListener("click", exitIntro);
-      setTimeout(exitIntro, isReduced ? 400 : 3600);
+      setTimeout(exitIntro, isReduced ? 350 : 2800);
     })();
 
     // HERO SLIDER
@@ -1154,7 +1160,7 @@
         const edge = p * 135;
         const mask = `linear-gradient(to left, #000 0%, #000 ${Math.max(0, edge-35)}%, rgba(0,0,0,.6) ${Math.max(0, edge-17)}%, transparent ${edge}%)`;
         inEl.style.webkitMaskImage = inEl.style.maskImage = mask;
-        inWrap.style.transform = `translateX(${(1-p)*2}%) scale(${1.12 - p*0.08})`;
+        inWrap.style.transform = `translateX(${(1-p)*1}%) scale(${1.02 - p*0.02})`;
         mist.style.opacity = Math.sin(Math.PI * raw) * 0.95;
         mist.style.transform = `translateX(${(1 - p) * window.innerWidth}px)`;
         if (raw < 1) requestAnimationFrame(tick);
@@ -1179,7 +1185,7 @@
       const y = window.scrollY, vh = window.innerHeight;
       nav.classList.toggle("solid", y > vh * 0.3 || document.getElementById("detailView").classList.contains("open"));
       document.getElementById("slideStack").style.transform = `translateY(${0.42 * y}px)`;
-      document.getElementById("cloudBank").style.transform = `translateY(${-0.38 * y}px) scale(${1 + 0.35 * y / vh})`;
+      document.getElementById("cloudBank").style.transform = `translateY(${-0.15 * y}px) scale(${1 + 0.06 * y / vh})`;
       const ct = document.getElementById("cloudTop");
       ct.style.opacity = Math.min(1, y / (0.45 * vh));
       ct.style.transform = `scaleY(-1) translateY(${-0.2 * y}px)`;
@@ -1256,7 +1262,7 @@
       list.forEach((item, idx) => {
         const card = document.createElement("article");
         card.className = "card";
-        card.style.transitionDelay = `${(idx % 4) * 90}ms`;
+        card.style.transitionDelay = `${(idx % 3) * 90}ms`;
         card.innerHTML = `
           <img class="card-photo" src="${item.img}" alt="" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';" />
           <div class="price-pill">${item.stop} · ${item.tag}</div>
