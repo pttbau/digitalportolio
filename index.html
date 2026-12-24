@@ -214,6 +214,9 @@
       position: absolute; inset: 0; pointer-events: none;
       background: linear-gradient(180deg, rgba(42,28,34,.58) 0%, rgba(84,64,74,.24) 32%, rgba(29,26,28,.22) 72%, rgba(247,217,198,.52) 100%);
     }
+    .slide[data-slide="1"] .slide-photo-wrap { transform: scale(1) !important; }
+.slide[data-slide="1"] .slide-media { filter: contrast(1.05) saturate(1.1) brightness(0.95); }
+
     .slide-title {
       position: absolute; left: 2.6vw; top: calc(74px + 3.2vh);
       font-family: 'Playfair Display', serif;
@@ -239,7 +242,7 @@
 
     /* VOLUMETRIC CLOUDS */
     .cloud-bank {
-      position: absolute; left: -2%; right: -2%; bottom: -3%; height: 45%; z-index: 7; pointer-events: none;
+      position: absolute; left: -2%; right: -2%; bottom: -3%; height: 58%; z-index: 7; pointer-events: none;
       will-change: transform;
     }
     .cloud-copy {
@@ -702,10 +705,11 @@
           <div class="slide-tint"></div>
           <div class="slide-title"><span class="word-mask"><span class="word">HÀNH TRÌNH VIỆT NAM</span></span></div>
         </div>
-        <div class="slide" data-slide="1" style="z-index:2; opacity:0">
-          <div class="slide-photo-wrap" style="transform-origin:center 55%">
-            <img class="slide-media" src="https://raw.githubusercontent.com/pttbau/digitalportolio/main/assets/1798092574449_2140078482288364474_1812716704907940897_467a9562f073a67098c2f477331f0069.jpg" alt="Cầu Rồng Đà Nẵng" />
-          </div>
+             <div class="slide" data-slide="1" style="z-index:2; opacity:0">
+        <div class="slide-photo-wrap" style="transform-origin:center 55%">
+          <img class="slide-media" src="https://raw.githubusercontent.com/pttbau/digitalportolio/main/assets/1798092574458_2140078482288364474_1812716704907940897_3e9e75c2afd46e1b39ad2e767c18df1b.jpg" alt="Phố đèn lồng" />
+        </div>
+
           <div class="slide-tint"></div>
           <div class="slide-title"><span class="word-mask"><span class="word">DẤU ẤN LỮ HÀNH</span></span></div>
         </div>
