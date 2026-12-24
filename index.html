@@ -70,16 +70,12 @@
     .reverie-video {
       position: absolute; inset: 0; width: 100%; height: 100%;
       object-fit: cover; object-position: center;
-      filter: brightness(0.58) saturate(1.15);
-      transform: translateZ(0) scale(1.01);
+      filter: brightness(0.62) saturate(1.15);
+      transform: translate3d(0, 0, 0) scale(1.01);
       backface-visibility: hidden;
-      will-change: transform, opacity;
-      opacity: 0;
-      transition: opacity 0.45s ease;
-      pointer-events: none;
-    }
-    .reverie-video.is-playing {
+      will-change: transform;
       opacity: 1;
+      pointer-events: none;
     }
     .reverie-overlay {
       position: absolute; inset: 0;
@@ -852,8 +848,6 @@
           <button type="button" class="pop-opt" data-scope="infra">Hạ tầng &amp; Khai thác (1.4, 2.4)</button>
           <button type="button" class="pop-opt" data-scope="collab">Prompt &amp; Hợp tác (3.4, 4.4)</button>
           <button type="button" class="pop-opt" data-scope="ai">Sáng tạo &amp; Đạo đức AI (5.4, 6.4)</button>
-          <button type="button" class="pop-opt" data-scope="lesson-54">Bài 5.4 · Sáng tạo nội dung AI</button>
-          <button type="button" class="pop-opt" data-scope="lesson-64">Bài 6.4 · AI có trách nhiệm</button>
         </div>
 
         <div class="popover" id="popCourse" style="left:24%;">
@@ -1172,7 +1166,7 @@
     document.addEventListener("mouseover", e => { if (e.target.closest("a,button,input,.card,.thumb,.search-field,.pop-opt,.reverie-btn")) cursor.classList.add("hover"); });
     document.addEventListener("mouseout", e => { if (e.target.closest("a,button,input,.card,.thumb,.search-field,.pop-opt,.reverie-btn")) cursor.classList.remove("hover"); });
 
-    // REVERIE INTRO LOGIC (SMOOTH START)
+    // REVERIE INTRO LOGIC (INSTANT SMOOTH PLAYBACK)
     (function initReverieIntro() {
       const intro = document.getElementById("reverieIntro");
       const skipBtn = document.getElementById("skipIntroBtn");
@@ -1183,15 +1177,16 @@
 
       if (introVideo) {
         introVideo.muted = true;
+        introVideo.defaultMuted = true;
         introVideo.load();
-        const markPlaying = () => introVideo.classList.add("is-playing");
-        introVideo.addEventListener("playing", markPlaying, { once: true });
-        introVideo.addEventListener("canplay", () => {
-          introVideo.play().catch(() => {});
-        }, { once: true });
-        introVideo.play().catch(() => {
-          setTimeout(markPlaying, 250);
-        });
+        const tryPlay = () => {
+          const p = introVideo.play();
+          if (p && typeof p.catch === "function") p.catch(() => {});
+        };
+        tryPlay();
+        introVideo.addEventListener("loadedmetadata", tryPlay, { once: true });
+        introVideo.addEventListener("loadeddata", tryPlay, { once: true });
+        introVideo.addEventListener("canplay", tryPlay, { once: true });
       }
 
       function exitIntro() {
@@ -1387,8 +1382,6 @@
 
     function getFilteredLessons() {
       return LESSONS.filter(item => {
-        if (filterScope === "lesson-54") return item.id === "5.4";
-        if (filterScope === "lesson-64") return item.id === "6.4";
         const okScope = filterScope === "all" || item.scope === filterScope;
         const okCourse = filterCourse === "all" || item.courseGroup === filterCourse;
         return okScope && okCourse;
