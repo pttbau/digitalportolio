@@ -911,6 +911,35 @@
     .reflection-takeaway { margin-top:14px; padding:12px 14px; border-left:3px solid var(--accent-orange); background:rgba(255,247,239,.8); border-radius:0 10px 10px 0; }
     .reflection-card-highlight { background:#fcf6f0; border-color:#ead8ca; }
     @media (max-width:640px) { .reflection-card { padding:16px; } .reflection-compare { grid-template-columns:1fr; } .reflection-card h4 { font-size:18px; } }
+
+    /* SUMMARY SECTION — balanced editorial layout */
+    .summary-showcase { display:grid; grid-template-columns:1.08fr .92fr; gap:28px; align-items:center; margin-top:8px; }
+    .summary-intro { max-width:760px; }
+    .summary-evidence { min-width:0; }
+    .summary-evidence .evidence-strip { margin-top:12px; gap:10px; }
+    .summary-block { margin-top:24px; }
+    .summary-block-title { font-family:'Playfair Display',serif; font-size:22px; margin:0 0 12px; }
+    .summary-skills { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+    .summary-skills .chain-step { min-height:112px; display:flex; flex-direction:column; justify-content:center; }
+    .summary-pair { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .summary-feature-card { min-height:140px; }
+    .summary-outlook { padding:20px; border:1px solid rgba(29,26,28,.08); border-radius:18px; background:rgba(255,255,255,.48); }
+    .summary-outlook-copy { max-width:900px; }
+    .summary-directions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:14px; }
+    .summary-directions .chain-step { height:100%; }
+    .summary-quote { margin-top:20px; }
+    @media (max-width:1000px) {
+      .summary-showcase { grid-template-columns:1fr; gap:18px; }
+      .summary-skills { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .summary-directions { grid-template-columns:1fr; }
+    }
+    @media (max-width:640px) {
+      .summary-skills, .summary-pair { grid-template-columns:1fr; }
+      .summary-block { margin-top:20px; }
+      .summary-outlook { padding:16px; }
+      .summary-evidence .evidence-strip { gap:7px; }
+      .summary-block-title { font-size:20px; }
+    }
 </style>
 </head>
 <body>
@@ -1138,32 +1167,12 @@
           <div class="chain-step"><strong>BƯỚC 6 · 6.4</strong>Liêm chính &amp; 4 bước kiểm chứng</div>
         </div>
 
-        <div class="summary-cols">
-          <div>
+        <div class="summary-showcase">
+          <div class="summary-intro">
             <h3 style="font-family:'Playfair Display',serif;font-size:22px;margin-bottom:8px;">Trải nghiệm, Phản tư &amp; Định hướng</h3>
-            <p class="panel-sub" style="margin-bottom:14px;">Portfolio không chỉ là một sản phẩm cuối kỳ cần hoàn thành mà còn là cơ hội để em thỏa sức sáng tạo và khám phá bản thân ở nhiều khía cạnh—từ lựa chọn nội dung, hình ảnh đến cách thể hiện cá tính qua giao diện. Đây là minh chứng lưu giữ hành trình học tập, thể hiện năng lực và những điều em tự hào.</p>
-            <h4 style="font-size:15px;margin:14px 0 8px;">Kiến thức &amp; Kỹ năng quan trọng đã học được</h4>
-            <div class="chain-row" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 14px;">
-              <div class="chain-step"><strong>Hệ thống hóa nội dung</strong>Chọn lọc, sắp xếp 6 bài thực hành theo chủ đề, mục tiêu, quá trình và minh chứng rõ ràng.</div>
-              <div class="chain-step"><strong>Công nghệ số &amp; AI</strong>Quản lý tệp, xây dựng website, dùng AI hỗ trợ ý tưởng/rà soát nội dung kết hợp kiểm chứng thông tin.</div>
-              <div class="chain-step"><strong>Thiết kế UI/UX</strong>Chú trọng bố cục, màu sắc, kiểu chữ, khả năng điều hướng và trải nghiệm người xem.</div>
-              <div class="chain-step"><strong>Tự học &amp; Giải quyết vấn đề</strong>Chủ động tìm công cụ mới, chia nhỏ nhiệm vụ, thử nghiệm và sửa lỗi.</div>
-            </div>
-            <h4 style="font-size:15px;margin:14px 0 8px;">Điểm tâm đắc &amp; Thách thức</h4>
-            <div class="summary-cols" style="gap:10px;margin-bottom:12px;">
-              <div class="chain-step"><strong>Điểm tâm đắc</strong><ul class="detail-notes"><li>Thể hiện rõ dấu ấn sáng tạo cá nhân.</li><li>Giao diện tự thiết kế theo ý thích thay vì khuôn mẫu có sẵn.</li><li>Tích hợp nhạc nền yêu thích, tạo không khí riêng.</li></ul></div>
-              <div class="chain-step"><strong>Thách thức &amp; Bài học</strong><p style="margin:6px 0 0;">Tốn thời gian tự mày mò công cụ mới và chỉnh sửa qua nhiều vòng để đạt bố cục mong muốn. <strong>Bài học:</strong> Kiên trì, chia nhỏ công việc và xác định rõ ưu tiên quan trọng không kém ý tưởng sáng tạo.</p></div>
-            </div>
-            <h4 style="font-size:15px;margin:14px 0 8px;">Đánh giá kết quả &amp; Định hướng phát triển</h4>
-            <p class="panel-sub" style="margin-bottom:8px;">Portfolio đã hoàn thành mục tiêu xây dựng không gian số mang dấu ấn cá nhân và hệ thống hóa trọn vẹn quá trình học tập. Thời gian tới, em sẽ tiếp tục cải thiện giao diện di động, chất lượng PDF và bổ sung thêm dự án thực tế.</p>
-            <ul class="detail-notes">
-              <li><strong>Định hướng 1 — Kỹ năng số chuyên ngành:</strong> Ứng dụng AI nghiên cứu thị trường và thiết kế tour cộng đồng.</li>
-              <li><strong>Định hướng 2 — Phản biện &amp; liêm chính:</strong> Duy trì kiểm chứng 4 bước và khai báo AI minh bạch.</li>
-              <li><strong>Định hướng 3 — Hoàn thiện dài hạn:</strong> Bổ sung dự án thực tế và lưu trữ PDF gốc từng bài.</li>
-            </ul>
-            <div class="quote-box"><em>“Dùng AI để học tốt hơn, không dùng AI để giả vờ đã học — AI hỗ trợ tư duy, không thay thế người học.”</em><span style="font-size:12px;color:var(--muted);">Tuyên ngôn liêm chính học thuật · Phạm Thu Trâm</span></div>
+            <p class="panel-sub">Portfolio không chỉ là một sản phẩm cuối kỳ cần hoàn thành mà còn là cơ hội để em thỏa sức sáng tạo và khám phá bản thân ở nhiều khía cạnh—từ lựa chọn nội dung, hình ảnh đến cách thể hiện cá tính qua giao diện. Đây là minh chứng lưu giữ hành trình học tập, thể hiện năng lực và những điều em tự hào.</p>
           </div>
-          <div>
+          <div class="summary-evidence">
             <h3 style="font-family:'Playfair Display',serif;font-size:22px;margin-bottom:8px;">Minh chứng hành trình &amp; lữ hành</h3>
             <div class="evidence-strip">
               <div class="evidence-item"><img src="https://raw.githubusercontent.com/pttbau/digitalportolio/main/assets/1798092574449_2140078482288364474_1812716704907940897_467a9562f073a67098c2f477331f0069.jpg" alt="Cầu Rồng Đà Nẵng" /></div>
@@ -1172,6 +1181,38 @@
             </div>
           </div>
         </div>
+
+        <div class="summary-block">
+          <h3 class="summary-block-title">Kiến thức &amp; Kỹ năng quan trọng đã học được</h3>
+          <div class="summary-skills">
+            <div class="chain-step"><strong>Hệ thống hóa nội dung</strong>Chọn lọc, sắp xếp 6 bài thực hành theo chủ đề, mục tiêu, quá trình và minh chứng rõ ràng.</div>
+            <div class="chain-step"><strong>Công nghệ số &amp; AI</strong>Quản lý tệp, xây dựng website, dùng AI hỗ trợ ý tưởng/rà soát nội dung kết hợp kiểm chứng thông tin.</div>
+            <div class="chain-step"><strong>Thiết kế UI/UX</strong>Chú trọng bố cục, màu sắc, kiểu chữ, khả năng điều hướng và trải nghiệm người xem.</div>
+            <div class="chain-step"><strong>Tự học &amp; Giải quyết vấn đề</strong>Chủ động tìm công cụ mới, chia nhỏ nhiệm vụ, thử nghiệm và sửa lỗi.</div>
+          </div>
+        </div>
+
+        <div class="summary-block">
+          <h3 class="summary-block-title">Điểm tâm đắc &amp; Thách thức</h3>
+          <div class="summary-pair">
+            <div class="chain-step summary-feature-card"><strong>Điểm tâm đắc</strong><ul class="detail-notes"><li>Thể hiện rõ dấu ấn sáng tạo cá nhân.</li><li>Giao diện tự thiết kế theo ý thích thay vì khuôn mẫu có sẵn.</li><li>Tích hợp nhạc nền yêu thích, tạo không khí riêng.</li></ul></div>
+            <div class="chain-step summary-feature-card"><strong>Thách thức &amp; Bài học</strong><p style="margin:6px 0 0;">Tốn thời gian tự mày mò công cụ mới và chỉnh sửa qua nhiều vòng để đạt bố cục mong muốn. <strong>Bài học:</strong> Kiên trì, chia nhỏ công việc và xác định rõ ưu tiên quan trọng không kém ý tưởng sáng tạo.</p></div>
+          </div>
+        </div>
+
+        <div class="summary-block summary-outlook">
+          <div class="summary-outlook-copy">
+            <h3 class="summary-block-title">Đánh giá kết quả &amp; Định hướng phát triển</h3>
+            <p class="panel-sub">Portfolio đã hoàn thành mục tiêu xây dựng không gian số mang dấu ấn cá nhân và hệ thống hóa trọn vẹn quá trình học tập. Thời gian tới, em sẽ tiếp tục cải thiện giao diện di động, chất lượng PDF và bổ sung thêm dự án thực tế.</p>
+          </div>
+          <div class="summary-directions">
+            <div class="chain-step"><strong>Định hướng 1 — Kỹ năng số chuyên ngành</strong>Ứng dụng AI nghiên cứu thị trường và thiết kế tour cộng đồng.</div>
+            <div class="chain-step"><strong>Định hướng 2 — Phản biện &amp; liêm chính</strong>Duy trì kiểm chứng 4 bước và khai báo AI minh bạch.</div>
+            <div class="chain-step"><strong>Định hướng 3 — Hoàn thiện dài hạn</strong>Bổ sung dự án thực tế và lưu trữ PDF gốc từng bài.</div>
+          </div>
+        </div>
+
+        <div class="quote-box summary-quote"><em>“Dùng AI để học tốt hơn, không dùng AI để giả vờ đã học — AI hỗ trợ tư duy, không thay thế người học.”</em><span style="font-size:12px;color:var(--muted);">Tuyên ngôn liêm chính học thuật · Phạm Thu Trâm</span></div>
 
         
       </div>
