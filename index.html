@@ -314,7 +314,7 @@
       position: absolute; border-radius: 50%; border: 3px solid rgba(255,255,255,.94);
       box-shadow: 0 10px 26px rgba(60,30,30,.32); overflow: hidden; padding: 0;
       background-color: #7c5c63; pointer-events: auto; transform: translate(-50%, -50%) scale(0);
-      transition: top .9s var(--ease), left .9s var(--ease), width .9s var(--ease), height .9s var(--ease), transform .6s var(--out), box-shadow .3s ease;
+      transition: top .9s var(--ease) 0ms, left .9s var(--ease) 0ms, width .9s var(--ease) 0ms, height .9s var(--ease) 0ms, transform .9s var(--ease) 0ms, box-shadow .9s var(--ease) 0ms;
     }
     .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
     .hero.ready .thumb { transform: translate(-50%, -50%) scale(1); }
@@ -1596,8 +1596,31 @@
       if (introVideo) {
         introVideo.muted = true;
         introVideo.defaultMuted = true;
-        const p = introVideo.play();
-        if (p && typeof p.catch === "function") p.catch(() => {});
+        introVideo.autoplay = true;
+        introVideo.loop = true;
+        introVideo.playsInline = true;
+        introVideo.preload = "auto";
+
+        // Retry only when playback is currently paused; never wait for the
+        // complete file to download before showing the poster/first frame.
+        const tryPlayIntro = () => {
+          if (document.visibilityState === "hidden" || !introVideo.paused) return;
+          const playRequest = introVideo.play();
+          if (playRequest && typeof playRequest.catch === "function") {
+            playRequest.catch(() => {
+              // Autoplay may be deferred by browser policy or resource readiness.
+            });
+          }
+        };
+
+        ["loadeddata", "canplay", "canplaythrough"].forEach(eventName => {
+          introVideo.addEventListener(eventName, tryPlayIntro, { passive: true });
+        });
+        document.addEventListener("visibilitychange", () => {
+          if (document.visibilityState === "visible") tryPlayIntro();
+        });
+        window.addEventListener("pageshow", tryPlayIntro);
+        tryPlayIntro();
       }
 
       function exitIntro() {
@@ -1617,8 +1640,9 @@
       setTimeout(exitIntro, isReduced ? 450 : 4800);
     })();
 
-    // HERO SLIDER
-    let activeSlide = 0, wiping = false, wipeTimer = null;
+    // HERO SLIDER — one shared index and one shared clock for all three stops.
+    const SYNC_DURATION = 3500;
+    let currentIndex = 0, wiping = false, wipeTimer = null, syncTimer = null, wipeFrame = 0;
     const slides = [...document.querySelectorAll(".slide")];
     const thumbs = [...document.querySelectorAll(".thumb")];
     const CAPTIONS = [
@@ -1626,6 +1650,13 @@
       { t: "Dấu ấn lữ hành", d: "Kết nối trải nghiệm thực địa với thẩm mỹ biên tập và tư duy số hóa." },
       { t: "Năng lực số", d: "Từ quản trị tệp 1.4 đến liêm chính học thuật 6.4 của Phạm Thu Trâm." }
     ];
+
+    function resetSyncTimer() {
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(() => {
+        goSlide((currentIndex + 1) % slides.length);
+      }, SYNC_DURATION);
+    }
 
     function layoutRail() {
       const vw = window.innerWidth, vh = window.innerHeight;
@@ -1636,7 +1667,7 @@
       const order = [2, 1, 0];
       let y = startY, activeCenterY = startY;
       order.forEach(idx => {
-        const isAct = idx === activeSlide;
+        const isAct = idx === currentIndex;
         const sz = isAct ? activeSz : inactSz;
         const el = thumbs.find(t => +t.dataset.idx === idx);
         const cy = y + sz / 2;
@@ -1661,13 +1692,36 @@
       cap.style.right = (vw - (cx - activeSz / 2 - vw * 0.008 - connW) + 16) + "px";
     }
 
-    function goSlide(next) {
-      if (next === activeSlide || wiping) return;
+    function goSlide(next, fromHover = false) {
+      if (next === currentIndex) { if (fromHover) resetSyncTimer(); return; }
+      if (wiping && !fromHover) return;
+
+      // A fresh hover takes control immediately, cancelling an unfinished wipe.
+      if (wiping && fromHover) {
+        cancelAnimationFrame(wipeFrame);
+        clearTimeout(wipeTimer);
+        slides.forEach((slide, index) => {
+          slide.style.webkitMaskImage = slide.style.maskImage = "none";
+          slide.style.opacity = index === currentIndex ? 1 : 0;
+          slide.style.zIndex = index === currentIndex ? 3 : 1;
+          const wrap = slide.querySelector(".slide-photo-wrap");
+          if (wrap) wrap.style.transform = "";
+        });
+        document.getElementById("mistBand").style.opacity = 0;
+        wiping = false;
+      }
+
       wiping = true;
-      const prev = activeSlide; activeSlide = next;
+      const prev = currentIndex;
+      currentIndex = next;
+      resetSyncTimer();
       layoutRail();
+
       const conn = document.getElementById("connector"), cap = document.getElementById("caption"), bar = document.getElementById("captionBar");
+      document.getElementById("capTitle").textContent = CAPTIONS[next].t;
+      document.getElementById("capDesc").textContent = CAPTIONS[next].d;
       conn.style.transform = "scaleX(0)"; bar.style.transform = "scaleY(0)"; cap.classList.remove("show");
+
       const inEl = slides[next], outEl = slides[prev];
       const inWrap = inEl.querySelector(".slide-photo-wrap");
       inEl.style.zIndex = 5; outEl.style.zIndex = 2; inEl.style.opacity = 1;
@@ -1683,22 +1737,29 @@
         inWrap.style.transform = `translateX(${(1-p)*1}%) scale(${1.02 - p*0.02})`;
         mist.style.opacity = Math.sin(Math.PI * raw) * 0.95;
         mist.style.transform = `translateX(${(1 - p) * window.innerWidth}px)`;
-        if (raw < 1) requestAnimationFrame(tick);
-        else { inEl.style.webkitMaskImage = inEl.style.maskImage = "none"; outEl.style.opacity = 0; mist.style.opacity = 0; wiping = false; }
+        if (raw < 1) wipeFrame = requestAnimationFrame(tick);
+        else {
+          inEl.style.webkitMaskImage = inEl.style.maskImage = "none";
+          outEl.style.opacity = 0;
+          mist.style.opacity = 0;
+          wiping = false;
+        }
       }
-      requestAnimationFrame(tick);
-      clearTimeout(wipeTimer);
+      wipeFrame = requestAnimationFrame(tick);
       wipeTimer = setTimeout(() => {
-        document.getElementById("capTitle").textContent = CAPTIONS[next].t;
-        document.getElementById("capDesc").textContent = CAPTIONS[next].d;
-        conn.style.transform = "scaleX(1)"; bar.style.transform = "scaleY(1)"; cap.classList.add("show");
+        conn.style.transform = "scaleX(1)";
+        bar.style.transform = "scaleY(1)";
+        cap.classList.add("show");
       }, 650);
     }
 
-    thumbs.forEach(t => t.addEventListener("click", () => goSlide(+t.dataset.idx)));
+    thumbs.forEach(t => {
+      t.addEventListener("pointerenter", () => goSlide(+t.dataset.idx, true));
+      t.addEventListener("click", () => goSlide(+t.dataset.idx));
+    });
     layoutRail();
     window.addEventListener("resize", layoutRail);
-    setInterval(() => { if (!wiping) goSlide((activeSlide + 1) % 3); }, 6200);
+    resetSyncTimer();
 
     const nav = document.getElementById("nav");
     window.addEventListener("scroll", () => {
