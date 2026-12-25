@@ -813,35 +813,45 @@
       .d-pdf-frame { height: 420px; }
     }
 
-    /* BACKGROUND MUSIC PLAYER */
+    /* COMPACT VINYL RECORD MUSIC PLAYER */
     .music-player {
       position: fixed; right: 22px; bottom: 22px; z-index: 500;
-      display: flex; align-items: center; gap: 12px;
-      width: min(340px, calc(100vw - 28px)); padding: 12px 14px;
-      color: #fff; background: rgba(29, 26, 28, .88);
-      border: 1px solid rgba(255,255,255,.2); border-radius: 16px;
-      box-shadow: 0 12px 34px rgba(30,18,24,.24);
+      display: flex; align-items: center; gap: 11px;
+      width: min(258px, calc(100vw - 28px)); min-height: 78px; padding: 9px 13px 9px 9px;
+      color: #fff; background: rgba(29, 26, 28, .86);
+      border: 1px solid rgba(255,255,255,.22); border-radius: 20px;
+      box-shadow: 0 10px 28px rgba(30,18,24,.2);
       backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
     }
     .music-toggle {
-      flex: 0 0 42px; width: 42px; height: 42px; border: 1px solid rgba(255,255,255,.35);
-      border-radius: 50%; color: #fff; background: rgba(255,255,255,.13);
+      position: relative; isolation: isolate; overflow: hidden;
+      flex: 0 0 58px; width: 58px; height: 58px; padding: 0;
+      border: 0; border-radius: 50%; color: #fff;
+      background: repeating-radial-gradient(circle at center, #171518 0 3px, #29252a 3.5px 5px, #111 5.5px 7px);
+      box-shadow: 0 2px 9px rgba(0,0,0,.42), inset 0 0 0 1px rgba(255,255,255,.2);
       display: grid; place-items: center; font-size: 16px; cursor: pointer;
-      transition: background .2s ease, transform .2s ease;
+      transition: transform .2s ease, box-shadow .2s ease;
     }
-    .music-toggle:hover { background: rgba(255,255,255,.25); transform: scale(1.04); }
+    .music-toggle::before {
+      content: ""; position: absolute; z-index: -1; width: 21px; height: 21px;
+      border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fbe7da, #d97757 78%);
+      border: 2px solid rgba(255,255,255,.58); box-shadow: 0 0 0 2px rgba(0,0,0,.35);
+    }
+    .music-toggle:hover { transform: scale(1.05); box-shadow: 0 4px 14px rgba(0,0,0,.5); }
+    .music-player.is-playing .music-toggle { animation: vinylSpin 5s linear infinite; }
+    @keyframes vinylSpin { to { transform: rotate(360deg); } }
     .music-meta { min-width: 0; flex: 1; }
-    .music-kicker { font-size: 9px; letter-spacing: .16em; text-transform: uppercase; color: #f7d9c6; }
-    .music-track { margin-top: 3px; font-size: 11px; line-height: 1.35; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .music-status { margin-top: 3px; font-size: 9px; color: rgba(255,255,255,.68); }
-    .music-volume { width: 68px; accent-color: #f7d9c6; cursor: pointer; }
-    .music-player.is-playing .music-toggle { background: rgba(247,217,198,.25); border-color: rgba(247,217,198,.65); }
+    .music-kicker { font-size: 8px; letter-spacing: .14em; text-transform: uppercase; color: #f7d9c6; }
+    .music-track { margin-top: 4px; font-size: 10.5px; line-height: 1.35; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .music-status { margin-top: 3px; font-size: 9px; color: rgba(255,255,255,.68); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .music-volume { width: 54px; accent-color: #f7d9c6; cursor: pointer; }
     @media (max-width: 520px) {
-      .music-player { right: 14px; bottom: 14px; gap: 9px; padding: 10px 11px; width: min(320px, calc(100vw - 28px)); }
-      .music-volume { width: 56px; }
+      .music-player { right: 12px; bottom: 12px; gap: 9px; min-height: 70px; padding: 7px 10px 7px 7px; width: min(238px, calc(100vw - 24px)); }
+      .music-toggle { flex-basis: 52px; width: 52px; height: 52px; }
+      .music-volume { width: 42px; }
     }
     @media (prefers-reduced-motion: reduce) {
+      .music-player.is-playing .music-toggle { animation: none; }
       .music-toggle { transition: none; }
     }
   </style>
@@ -908,12 +918,12 @@
 
 
   <!-- BACKGROUND MUSIC: audio files are stored in assets/music/ -->
-  <section class="music-player" id="musicPlayer" aria-label="Điều khiển nhạc nền">
+  <section class="music-player" id="musicPlayer" aria-label="Đĩa than điều khiển nhạc nền">
     <button class="music-toggle" id="musicToggle" type="button" aria-label="Bật nhạc" title="Bật nhạc">▶</button>
     <div class="music-meta" aria-live="polite">
       <div class="music-kicker">Soundtrack · Vietnam journey</div>
       <div class="music-track" id="musicTrackName">Travel Intro (Cinematic Wander)</div>
-      <div class="music-status" id="musicStatus">Nhấn để bắt đầu hành trình</div>
+      <div class="music-status" id="musicStatus">Nhấn đĩa để bắt đầu</div>
     </div>
     <input class="music-volume" id="musicVolume" type="range" min="0" max="1" step="0.01" value="0.55" aria-label="Âm lượng nhạc nền" title="Âm lượng" />
   </section>
@@ -1321,8 +1331,8 @@
       if (!player || !toggle || !volume || !trackName || !status) return;
 
       const tracks = [
-        { name: "Travel Intro (Cinematic Wander)", src: "assets/music/travel-intro-cinematic-wander.mp3" },
-        { name: "Long Beautiful Trip", src: "assets/music/long-beautiful-trip.mp3" }
+        { name: "Travel Intro (Cinematic Wander)", src: "assets/music/53976329-travel-intro-cinematic-wander-459441.mp3" },
+        { name: "Long Beautiful Trip", src: "assets/music/sergepavkinmusic-long-beautiful-trip-162697.mp3" }
       ];
       const CROSSFADE_SECONDS = 4.5;
       const audio = tracks.map(track => {
@@ -1371,6 +1381,7 @@
             from.volume = 0;
             to.volume = masterVolume;
             fadeFrame = 0;
+            transitionStarted = false;
           }
         }
         fadeFrame = requestAnimationFrame(step);
@@ -1414,7 +1425,11 @@
       function pause() {
         playing = false;
         stopFade();
-        audio.forEach(item => item.pause());
+        audio.forEach((item, index) => {
+          item.pause();
+          item.volume = index === currentIndex ? masterVolume : 0;
+        });
+        transitionStarted = false;
         updateControls();
         setStatus("Đã tạm dừng");
       }
