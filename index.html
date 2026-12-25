@@ -806,6 +806,38 @@
       .profile-band { margin-top: -6vh; }
       .d-pdf-frame { height: 420px; }
     }
+
+    /* BACKGROUND MUSIC PLAYER */
+    .music-player {
+      position: fixed; right: 22px; bottom: 22px; z-index: 500;
+      display: flex; align-items: center; gap: 12px;
+      width: min(340px, calc(100vw - 28px)); padding: 12px 14px;
+      color: #fff; background: rgba(29, 26, 28, .88);
+      border: 1px solid rgba(255,255,255,.2); border-radius: 16px;
+      box-shadow: 0 12px 34px rgba(30,18,24,.24);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .music-toggle {
+      flex: 0 0 42px; width: 42px; height: 42px; border: 1px solid rgba(255,255,255,.35);
+      border-radius: 50%; color: #fff; background: rgba(255,255,255,.13);
+      display: grid; place-items: center; font-size: 16px; cursor: pointer;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .music-toggle:hover { background: rgba(255,255,255,.25); transform: scale(1.04); }
+    .music-meta { min-width: 0; flex: 1; }
+    .music-kicker { font-size: 9px; letter-spacing: .16em; text-transform: uppercase; color: #f7d9c6; }
+    .music-track { margin-top: 3px; font-size: 11px; line-height: 1.35; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .music-status { margin-top: 3px; font-size: 9px; color: rgba(255,255,255,.68); }
+    .music-volume { width: 68px; accent-color: #f7d9c6; cursor: pointer; }
+    .music-player.is-playing .music-toggle { background: rgba(247,217,198,.25); border-color: rgba(247,217,198,.65); }
+    @media (max-width: 520px) {
+      .music-player { right: 14px; bottom: 14px; gap: 9px; padding: 10px 11px; width: min(320px, calc(100vw - 28px)); }
+      .music-volume { width: 56px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .music-toggle { transition: none; }
+    }
   </style>
 </head>
 <body>
@@ -868,6 +900,17 @@
     </div>
   </header>
 
+
+  <!-- BACKGROUND MUSIC: audio files are stored in assets/music/ -->
+  <section class="music-player" id="musicPlayer" aria-label="Điều khiển nhạc nền">
+    <button class="music-toggle" id="musicToggle" type="button" aria-label="Bật nhạc" title="Bật nhạc">▶</button>
+    <div class="music-meta" aria-live="polite">
+      <div class="music-kicker">Soundtrack · Vietnam journey</div>
+      <div class="music-track" id="musicTrackName">Travel Intro (Cinematic Wander)</div>
+      <div class="music-status" id="musicStatus">Nhấn để bắt đầu hành trình</div>
+    </div>
+    <input class="music-volume" id="musicVolume" type="range" min="0" max="1" step="0.01" value="0.55" aria-label="Âm lượng nhạc nền" title="Âm lượng" />
+  </section>
   <main id="top">
     <section class="hero" id="hero">
       <div class="slide-stack" id="slideStack">
@@ -1261,6 +1304,144 @@
     document.addEventListener("mouseover", e => { if (e.target.closest("a,button,input,.card,.thumb,.search-field,.pop-opt,.reverie-btn")) cursor.classList.add("hover"); });
     document.addEventListener("mouseout", e => { if (e.target.closest("a,button,input,.card,.thumb,.search-field,.pop-opt,.reverie-btn")) cursor.classList.remove("hover"); });
 
+
+    // BACKGROUND MUSIC — two-track continuous soundtrack with a short crossfade.
+    (function initBackgroundMusic() {
+      const player = document.getElementById("musicPlayer");
+      const toggle = document.getElementById("musicToggle");
+      const volume = document.getElementById("musicVolume");
+      const trackName = document.getElementById("musicTrackName");
+      const status = document.getElementById("musicStatus");
+      if (!player || !toggle || !volume || !trackName || !status) return;
+
+      const tracks = [
+        { name: "Travel Intro (Cinematic Wander)", src: "assets/music/travel-intro-cinematic-wander.mp3" },
+        { name: "Long Beautiful Trip", src: "assets/music/long-beautiful-trip.mp3" }
+      ];
+      const CROSSFADE_SECONDS = 4.5;
+      const audio = tracks.map(track => {
+        const element = new Audio(track.src);
+        element.preload = "none";
+        element.loop = false;
+        element.volume = 0;
+        return element;
+      });
+
+      let currentIndex = 0;
+      let playing = false;
+      let transitionStarted = false;
+      let fadeFrame = 0;
+      let masterVolume = Number(volume.value);
+
+      function setStatus(message) { status.textContent = message; }
+      function updateControls() {
+        toggle.textContent = playing ? "Ⅱ" : "▶";
+        toggle.setAttribute("aria-label", playing ? "Tạm dừng nhạc" : "Bật nhạc");
+        toggle.title = playing ? "Tạm dừng nhạc" : "Bật nhạc";
+        player.classList.toggle("is-playing", playing);
+      }
+      function updateTrackLabel() {
+        trackName.textContent = tracks[currentIndex].name;
+      }
+      function stopFade() {
+        if (fadeFrame) cancelAnimationFrame(fadeFrame);
+        fadeFrame = 0;
+      }
+      function fadeBetween(fromIndex, toIndex) {
+        stopFade();
+        const from = audio[fromIndex], to = audio[toIndex];
+        const start = performance.now();
+        const fromStart = from.volume;
+        const toStart = to.volume;
+        function step(now) {
+          const progress = Math.min(1, (now - start) / (CROSSFADE_SECONDS * 1000));
+          from.volume = Math.max(0, fromStart * (1 - progress));
+          to.volume = Math.min(masterVolume, toStart + (masterVolume - toStart) * progress);
+          if (progress < 1) {
+            fadeFrame = requestAnimationFrame(step);
+          } else {
+            from.pause();
+            from.currentTime = 0;
+            from.volume = 0;
+            to.volume = masterVolume;
+            fadeFrame = 0;
+          }
+        }
+        fadeFrame = requestAnimationFrame(step);
+      }
+      async function beginNextTrack() {
+        if (transitionStarted || !playing) return;
+        transitionStarted = true;
+        const previousIndex = currentIndex;
+        const nextIndex = (currentIndex + 1) % tracks.length;
+        const nextAudio = audio[nextIndex];
+        try {
+          nextAudio.currentTime = 0;
+          nextAudio.volume = 0;
+          await nextAudio.play();
+          currentIndex = nextIndex;
+          updateTrackLabel();
+          setStatus("Đang phát · Chuyển bài mượt");
+          fadeBetween(previousIndex, nextIndex);
+        } catch (error) {
+          transitionStarted = false;
+          setStatus("Không tải được tệp nhạc tiếp theo");
+        }
+      }
+      async function start() {
+        if (playing) return;
+        const active = audio[currentIndex];
+        try {
+          active.volume = masterVolume;
+          await active.play();
+          playing = true;
+          transitionStarted = false;
+          updateTrackLabel();
+          updateControls();
+          setStatus("Đang phát · Nhạc nền hành trình");
+        } catch (error) {
+          playing = false;
+          updateControls();
+          setStatus("Chưa có tệp nhạc. Cần thêm MP3 vào assets/music/");
+        }
+      }
+      function pause() {
+        playing = false;
+        stopFade();
+        audio.forEach(item => item.pause());
+        updateControls();
+        setStatus("Đã tạm dừng");
+      }
+
+      audio.forEach((item, index) => {
+        item.addEventListener("timeupdate", () => {
+          if (!playing || index !== currentIndex || transitionStarted) return;
+          if (Number.isFinite(item.duration) && item.duration - item.currentTime <= CROSSFADE_SECONDS) {
+            beginNextTrack();
+          }
+        });
+        item.addEventListener("ended", () => {
+          if (!playing || index !== currentIndex || transitionStarted) return;
+          beginNextTrack();
+        });
+        item.addEventListener("error", () => {
+          if (index === currentIndex) setStatus("Không tìm thấy MP3 trong assets/music/");
+        });
+      });
+
+      toggle.addEventListener("click", () => playing ? pause() : start());
+      volume.addEventListener("input", () => {
+        masterVolume = Number(volume.value);
+        audio.forEach(item => {
+          if (!item.paused && !fadeFrame) item.volume = masterVolume;
+        });
+      });
+
+      // Expose only the start method for the existing intro button's user gesture.
+      window.portfolioMusic = { start, pause };
+      updateControls();
+    })();
+
     // REVERIE INTRO LOGIC (INSTANT SMOOTH PLAYBACK)
     (function initReverieIntro() {
       const intro = document.getElementById("reverieIntro");
@@ -1290,7 +1471,7 @@
           intro.classList.add("done");
         }, isReduced ? 260 : 1700);
       }
-      skipBtn.addEventListener("click", exitIntro);
+      skipBtn.addEventListener("click", () => { if (window.portfolioMusic) window.portfolioMusic.start(); exitIntro(); });
       setTimeout(exitIntro, isReduced ? 450 : 4800);
     })();
 
