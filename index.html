@@ -1881,7 +1881,7 @@
             <div class="pr-pdf-expanded">
               <strong>3. Nội dung tệp .pdf đã làm (Đã mở rộng đầy đủ):</strong><br/>
               Tệp đính kèm: <strong>${item.pdf}</strong><br/>
-              Liên kết tài liệu gốc: <span>${fullPdfLink}</span>
+              Liên kết tài liệu gốc: <a href="${fullPdfLink}" target="_blank" rel="noopener noreferrer">${item.pdf}</a>
             </div>
             <div class="pr-note"><strong>Tổng kết &amp; Vai trò kết nối:</strong> ${item.role}</div>
           </div>
@@ -1993,6 +1993,7 @@
       const dlBtn = document.getElementById("dPdfDownload");
       dlBtn.href = url;
       dlBtn.setAttribute("download", item.pdf);
+      dlBtn.textContent = `Tải ${item.pdf} ↓`;
 
       const prevBtn = document.getElementById("dPrevBtn");
       const nextBtn = document.getElementById("dNextBtn");
