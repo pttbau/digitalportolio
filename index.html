@@ -894,7 +894,24 @@
       .music-player.is-playing .music-toggle { animation: none; }
       .music-toggle { transition: none; }
     }
-  </style>
+  
+    .reflection-section { margin-top: 34px; padding-top: 28px; border-top: 1px solid rgba(29,26,28,.12); }
+    .reflection-heading { margin-bottom: 18px; }
+    .reflection-heading h3 { font-family: 'Playfair Display',serif; font-size: clamp(25px,3vw,34px); margin: 5px 0 7px; color: var(--ink); }
+    .reflection-heading p { color: var(--muted); font-size: 14px; line-height: 1.65; max-width: 760px; }
+    .reflection-card { background: rgba(255,255,255,.72); border: 1px solid rgba(29,26,28,.09); border-radius: 16px; padding: 20px 22px; margin: 0 0 14px; }
+    .reflection-card h4 { display:flex; align-items:center; gap:10px; font-family:'Playfair Display',serif; font-size:20px; margin:0 0 12px; color:var(--ink); }
+    .reflection-card h4 span { display:grid; place-items:center; flex:0 0 30px; width:30px; height:30px; border-radius:50%; background:#f4e4d9; color:#8e503e; font-family:'Be Vietnam Pro',sans-serif; font-size:13px; }
+    .reflection-card p, .reflection-card li { color:var(--muted); font-size:14px; line-height:1.75; }
+    .reflection-card ul { padding-left:20px; margin:0; }
+    .reflection-card li { margin:0 0 7px; }
+    .reflection-compare { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .reflection-compare > div { padding:14px 16px; border-radius:12px; background:#fbf6f1; }
+    .reflection-compare h5 { font-size:14px; margin:0 0 8px; color:var(--ink); }
+    .reflection-takeaway { margin-top:14px; padding:12px 14px; border-left:3px solid var(--accent-orange); background:rgba(255,247,239,.8); border-radius:0 10px 10px 0; }
+    .reflection-card-highlight { background:#fcf6f0; border-color:#ead8ca; }
+    @media (max-width:640px) { .reflection-card { padding:16px; } .reflection-compare { grid-template-columns:1fr; } .reflection-card h4 { font-size:18px; } }
+</style>
 </head>
 <body>
   <div class="cursor" id="cursor"></div>
@@ -1145,6 +1162,57 @@
               <div class="evidence-item"><img src="https://raw.githubusercontent.com/pttbau/digitalportolio/main/assets/1798092574469_2140078482288364474_1812716704907940897_2fccafc1c6606f30e54bf41a5ec00036.jpg" alt="Thuyền thúng sông nước" /></div>
             </div>
           </div>
+        </div>
+
+        <div class="reflection-section" aria-labelledby="reflection-title">
+          <div class="reflection-heading">
+            <span class="profile-kicker">NHÌN LẠI QUÁ TRÌNH THỰC HIỆN</span>
+            <h3 id="reflection-title">Tổng kết hành trình Portfolio</h3>
+            <p>Bốn nội dung nhìn lại quá trình thực hiện, những điều đã học, dấu ấn cá nhân và hướng phát triển tiếp theo.</p>
+          </div>
+
+          <article class="reflection-card">
+            <h4><span>1</span> Trải nghiệm và cảm nhận cá nhân</h4>
+            <p>Khi bắt tay thực hiện dự án, em nhận ra Portfolio không chỉ là một sản phẩm cuối kỳ cần hoàn thành mà còn là cơ hội để em thỏa sức sáng tạo và phát triển những ý tưởng của riêng mình. Trong quá trình xây dựng, em có dịp khám phá bản thân ở nhiều khía cạnh và lĩnh vực khác nhau, từ cách lựa chọn nội dung, hình ảnh đến cách thể hiện cá tính qua giao diện và trải nghiệm của người xem. Với em, Portfolio dần trở thành một minh chứng tương đối hoàn chỉnh để lan tỏa hành trình cá nhân, thể hiện khả năng của bản thân và lưu giữ những điều mà em cảm thấy tự hào.</p>
+          </article>
+
+          <article class="reflection-card">
+            <h4><span>2</span> Kiến thức và kỹ năng quan trọng đã học được</h4>
+            <ul>
+              <li><strong>Kiến thức môn học và hệ thống hóa nội dung:</strong> biết cách chọn lọc, sắp xếp các bài thực hành theo chủ đề, mục tiêu, quá trình và sản phẩm minh chứng; kết nối từng phần thành một hồ sơ có mạch nội dung rõ ràng.</li>
+              <li><strong>Kỹ năng công nghệ số và ứng dụng AI:</strong> thực hành quản lý tệp, khai thác công cụ trực tuyến, xây dựng và cập nhật website; biết sử dụng AI để hỗ trợ tìm ý tưởng, tổ chức công việc và rà soát nội dung, đồng thời cần kiểm tra lại thông tin trước khi sử dụng.</li>
+              <li><strong>Kỹ năng thiết kế và UI/UX:</strong> chú ý hơn đến bố cục, màu sắc, kiểu chữ, hình ảnh, khả năng điều hướng và tính dễ đọc; điều chỉnh giao diện để thể hiện đúng tinh thần cá nhân mà vẫn thuận tiện cho người xem.</li>
+              <li><strong>Kỹ năng tự học và làm việc:</strong> chủ động tìm hiểu công cụ mới, chia nhỏ nhiệm vụ, xử lý lỗi, thử nghiệm nhiều phương án và sắp xếp thời gian để hoàn thiện sản phẩm.</li>
+            </ul>
+          </article>
+
+          <article class="reflection-card">
+            <h4><span>3</span> Những điểm tâm đắc và thách thức</h4>
+            <div class="reflection-compare">
+              <div>
+                <h5>Điểm tâm đắc</h5>
+                <ul>
+                  <li>Portfolio thể hiện sở thích sáng tạo và ghi lại hành trình phát triển của chính em.</li>
+                  <li>Giao diện được xây dựng theo ý thích, mong muốn và ý tưởng cá nhân, thay vì sử dụng một khuôn mẫu có sẵn.</li>
+                  <li>Phần nhạc nền được tích hợp từ những bản nhạc em yêu thích, góp phần tạo không khí và dấu ấn riêng cho website.</li>
+                </ul>
+              </div>
+              <div>
+                <h5>Thách thức</h5>
+                <ul>
+                  <li>Phải tự tìm hiểu và mày mò cách thực hiện nhiều phần việc mới nên tốn khá nhiều thời gian.</li>
+                  <li>Cần chỉnh sửa, thử nghiệm nhiều lần mới đạt được bố cục và trải nghiệm đúng với mong muốn.</li>
+                  <li>Việc tìm công cụ phù hợp và phát triển ý tưởng cũng đòi hỏi thời gian cân nhắc, so sánh.</li>
+                </ul>
+              </div>
+            </div>
+            <p class="reflection-takeaway"><strong>Cách vượt qua và bài học:</strong> Em chia công việc thành từng phần nhỏ, tìm tài liệu hướng dẫn, thử từng phương án và kiểm tra kết quả sau mỗi lần chỉnh sửa. Qua đó, em hiểu rằng sự kiên trì, khả năng tự học và việc xác định rõ ưu tiên quan trọng không kém ý tưởng sáng tạo; một sản phẩm tốt thường cần nhiều vòng thử nghiệm và hoàn thiện.</p>
+          </article>
+
+          <article class="reflection-card reflection-card-highlight">
+            <h4><span>4</span> Đánh giá kết quả và định hướng phát triển</h4>
+            <p>Nhìn chung, Portfolio đã đáp ứng mục tiêu xây dựng một không gian số mang dấu ấn cá nhân, giới thiệu hành trình học tập và lưu trữ các bài thực hành cùng sản phẩm minh chứng. Giá trị lớn nhất đối với em là có thể nhìn lại quá trình học tập một cách hệ thống, đồng thời chia sẻ những điều mình đã thực hiện và tự hào. Trong thời gian tới, em muốn tiếp tục bổ sung dự án, trải nghiệm và hình ảnh thực tế; cập nhật nội dung theo quá trình học tập; đồng thời cải thiện giao diện, khả năng hiển thị trên thiết bị di động và chất lượng tài liệu PDF để Portfolio ngày càng hoàn chỉnh, hữu ích hơn.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -1892,45 +1960,41 @@
         </div>
 
 
+        
         <div class="pr-section pr-summary-section">
           <h2 class="pr-sec-title">V. TỔNG KẾT – NHÌN LẠI HÀNH TRÌNH XÂY DỰNG PORTFOLIO</h2>
-
           <div class="pr-summary-block">
-            <h3>3.1. Trải nghiệm và cảm nhận cá nhân</h3>
-            <p>Ban đầu, tôi xây dựng Portfolio với mong muốn có một không gian số để hệ thống hóa bài thực hành, lưu giữ sản phẩm học tập và giới thiệu hành trình phát triển của bản thân. Trong quá trình thực hiện, tôi lần lượt xác định định hướng nội dung, lựa chọn minh chứng, tổ chức hình ảnh, thiết kế giao diện và điều chỉnh cách trình bày để các phần liên kết thành một sản phẩm thống nhất. Qua đó, tôi nhận ra việc tạo Portfolio không đơn thuần là tập hợp tài liệu mà còn đòi hỏi tư duy chọn lọc, kể chuyện bằng nội dung và hình ảnh, cũng như khả năng nhìn sản phẩm từ góc độ người xem. Một Portfolio mang dấu ấn cá nhân giúp tôi nhìn rõ hơn những gì đã học, đã làm và những điều cần tiếp tục phát triển.</p>
+            <h3>1. Trải nghiệm và cảm nhận cá nhân</h3>
+            <p>Khi bắt tay thực hiện dự án, em nhận ra Portfolio không chỉ là một sản phẩm cuối kỳ cần hoàn thành mà còn là cơ hội để em thỏa sức sáng tạo và phát triển những ý tưởng của riêng mình. Trong quá trình xây dựng, em có dịp khám phá bản thân ở nhiều khía cạnh và lĩnh vực khác nhau, từ cách lựa chọn nội dung, hình ảnh đến cách thể hiện cá tính qua giao diện và trải nghiệm của người xem. Với em, Portfolio dần trở thành một minh chứng tương đối hoàn chỉnh để lan tỏa hành trình cá nhân, thể hiện khả năng của bản thân và lưu giữ những điều mà em cảm thấy tự hào.</p>
           </div>
-
           <div class="pr-summary-block">
-            <h3>3.2. Kiến thức và kỹ năng thu nhận được</h3>
+            <h3>2. Kiến thức và kỹ năng quan trọng đã học được</h3>
             <ul>
-              <li><strong>Kiến thức chuyên môn:</strong> củng cố kiến thức học phần và biết cách hệ thống hóa kết quả thực hành thành các nhóm nội dung có mục tiêu, quy trình và minh chứng.</li>
-              <li><strong>Kỹ năng công nghệ số:</strong> thực hành quản lý tệp, tổ chức dữ liệu, xây dựng nội dung số, sử dụng công cụ trực tuyến và ứng dụng AI để hỗ trợ tìm hiểu, phát triển ý tưởng và xử lý công việc.</li>
-              <li><strong>Kỹ năng thiết kế và truyền thông:</strong> lựa chọn hình ảnh, sắp xếp bố cục, xây dựng cấu trúc website và chú ý hơn đến tính dễ đọc, khả năng điều hướng và trải nghiệm người dùng (UI/UX).</li>
-              <li><strong>Kỹ năng cá nhân:</strong> lập kế hoạch, tự học công cụ mới, quản lý thời gian, xử lý lỗi, rà soát kết quả và điều chỉnh sản phẩm qua nhiều lần thử nghiệm.</li>
+              <li><strong>Kiến thức môn học và hệ thống hóa nội dung:</strong> biết cách chọn lọc, sắp xếp các bài thực hành theo chủ đề, mục tiêu, quá trình và sản phẩm minh chứng; kết nối từng phần thành một hồ sơ có mạch nội dung rõ ràng.</li>
+              <li><strong>Kỹ năng công nghệ số và ứng dụng AI:</strong> thực hành quản lý tệp, khai thác công cụ trực tuyến, xây dựng và cập nhật website; biết sử dụng AI để hỗ trợ tìm ý tưởng, tổ chức công việc và rà soát nội dung, đồng thời cần kiểm tra lại thông tin trước khi sử dụng.</li>
+              <li><strong>Kỹ năng thiết kế và UI/UX:</strong> chú ý hơn đến bố cục, màu sắc, kiểu chữ, hình ảnh, khả năng điều hướng và tính dễ đọc; điều chỉnh giao diện để thể hiện đúng tinh thần cá nhân mà vẫn thuận tiện cho người xem.</li>
+              <li><strong>Kỹ năng tự học và làm việc:</strong> chủ động tìm hiểu công cụ mới, chia nhỏ nhiệm vụ, xử lý lỗi, thử nghiệm nhiều phương án và sắp xếp thời gian để hoàn thiện sản phẩm.</li>
             </ul>
-            <p style="margin-top:6px;">Các kỹ năng trên được vận dụng qua sáu bài thực hành, sản phẩm Tour Hồ Gươm và quá trình xây dựng, hoàn thiện website Portfolio.</p>
           </div>
-
           <div class="pr-summary-block">
-            <h3>3.3. Những điểm tâm đắc và thách thức</h3>
+            <h3>3. Những điểm tâm đắc và thách thức</h3>
             <table class="pr-summary-table">
               <thead><tr><th>Điểm tâm đắc</th><th>Thách thức</th></tr></thead>
               <tbody>
-                <tr><td>Portfolio có định hướng riêng, kết nối bài thực hành với hành trình học tập và dấu ấn cá nhân.</td><td>Lựa chọn nội dung phù hợp, tránh dàn trải và bảo đảm cấu trúc nhất quán.</td></tr>
-                <tr><td>Các kiến thức được chuyển thành sản phẩm cụ thể, có hình ảnh và tài liệu làm minh chứng.</td><td>Làm quen với công cụ mới, xử lý lỗi hiển thị và tối ưu website trên các kích thước màn hình.</td></tr>
-                <tr><td>Có thể tiếp tục cập nhật, mở rộng và sử dụng Portfolio như hồ sơ học tập cá nhân.</td><td>Cân bằng giữa thẩm mỹ, tốc độ tải, khả năng đọc và việc xuất tài liệu PDF.</td></tr>
+                <tr><td>Portfolio thể hiện sở thích sáng tạo và ghi lại hành trình phát triển của chính em.</td><td>Phải tự tìm hiểu và mày mò cách thực hiện nhiều phần việc mới nên tốn khá nhiều thời gian.</td></tr>
+                <tr><td>Giao diện được xây dựng theo ý thích, mong muốn và ý tưởng cá nhân, thay vì sử dụng một khuôn mẫu có sẵn.</td><td>Cần chỉnh sửa, thử nghiệm nhiều lần mới đạt được bố cục và trải nghiệm đúng với mong muốn.</td></tr>
+                <tr><td>Phần nhạc nền được tích hợp từ những bản nhạc em yêu thích, góp phần tạo không khí và dấu ấn riêng cho website.</td><td>Việc tìm công cụ phù hợp và phát triển ý tưởng cũng đòi hỏi thời gian cân nhắc, so sánh.</td></tr>
               </tbody>
             </table>
-            <p style="margin-top:7px;">Để giải quyết khó khăn, tôi chia công việc thành từng phần, kiểm tra nội dung và giao diện sau mỗi lần điều chỉnh, đối chiếu bản hiển thị với tài liệu gốc và ưu tiên giữ lại những nội dung có giá trị. Bài học quan trọng là cần có kế hoạch rõ ràng, kiểm chứng trước khi hoàn thiện và không xem một sản phẩm số là cố định: sản phẩm cần được rà soát, cập nhật và cải tiến liên tục.</p>
+            <p style="margin-top:7px;"><strong>Cách vượt qua và bài học:</strong> Em chia công việc thành từng phần nhỏ, tìm tài liệu hướng dẫn, thử từng phương án và kiểm tra kết quả sau mỗi lần chỉnh sửa. Qua đó, em hiểu rằng sự kiên trì, khả năng tự học và việc xác định rõ ưu tiên quan trọng không kém ý tưởng sáng tạo; một sản phẩm tốt thường cần nhiều vòng thử nghiệm và hoàn thiện.</p>
           </div>
-
           <div class="pr-summary-block pr-summary-highlight">
-            <h3>3.4. Đánh giá kết quả và định hướng phát triển</h3>
-            <p>So với mục tiêu ban đầu, Portfolio đã hình thành được cấu trúc để giới thiệu thông tin cá nhân, lưu trữ sáu bài thực hành, trình bày sản phẩm Tour Hồ Gươm và thể hiện định hướng ứng dụng công nghệ số. Giá trị nổi bật của sản phẩm là tập hợp được quá trình học tập vào một địa chỉ có thể truy cập, xem lại và tiếp tục bổ sung. Tuy nhiên, Portfolio vẫn cần được cập nhật thêm minh chứng từ trải nghiệm thực tế, rà soát nội dung và liên kết định kỳ, tối ưu khả năng truy cập trên thiết bị di động và tiếp tục cải thiện bố cục PDF. Trong thời gian tới, tôi sẽ bổ sung dự án mới, hình ảnh và kết quả thực hành có chọn lọc; hoàn thiện mô tả vai trò, quy trình và kết quả của từng sản phẩm; đồng thời duy trì việc kiểm chứng thông tin và sử dụng AI minh bạch, có trách nhiệm.</p>
+            <h3>4. Đánh giá kết quả và định hướng phát triển</h3>
+            <p>Nhìn chung, Portfolio đã đáp ứng mục tiêu xây dựng một không gian số mang dấu ấn cá nhân, giới thiệu hành trình học tập và lưu trữ các bài thực hành cùng sản phẩm minh chứng. Giá trị lớn nhất đối với em là có thể nhìn lại quá trình học tập một cách hệ thống, đồng thời chia sẻ những điều mình đã thực hiện và tự hào. Trong thời gian tới, em muốn tiếp tục bổ sung dự án, trải nghiệm và hình ảnh thực tế; cập nhật nội dung theo quá trình học tập; đồng thời cải thiện giao diện, khả năng hiển thị trên thiết bị di động và chất lượng tài liệu PDF để Portfolio ngày càng hoàn chỉnh, hữu ích hơn.</p>
           </div>
         </div>
 
-        <div class="pr-footer-bar">
+<div class="pr-footer-bar">
           <span>Phạm Thu Trâm — MSSV: 25031726 · Ngành Quản trị Dịch vụ Du lịch và Lữ hành (USSH – ĐHQGHN)</span>
           <span>Nguồn: ${currentUrl}</span>
         </div>
