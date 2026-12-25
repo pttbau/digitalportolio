@@ -231,11 +231,16 @@
     .slide-title.two-line { left: 6vw; top: calc(74px + 5vh); font-size: clamp(50px, 7.6vw, 124px); line-height: 1.15; }
     .word-mask { display: inline-block; overflow: hidden; vertical-align: top; padding-top: 0.22em; margin-top: -0.22em; }
     .word {
-      display: inline-block;
-      background: linear-gradient(180deg, rgba(255,255,255,.99) 0%, rgba(255,255,255,.92) 48%, rgba(253,240,231,.45) 100%);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-      transform: translateY(105%); transition: transform 1.15s var(--out);
-    }
+  display: inline-block;
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  text-shadow: 0 10px 28px rgba(24, 14, 20, 0.45);
+  transform: translateY(105%);
+  transition: transform 1.15s var(--out);
+}
     .hero.ready .word { transform: translateY(0); }
 
     .mist-band {
