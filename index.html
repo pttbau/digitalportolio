@@ -7,9 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
   <link rel="preload" as="video" href="https://raw.githubusercontent.com/pttbau/digitalportolio/main/assets/202612241504.mp4" type="video/mp4" />
-<style>
+  <style>
     :root {
       --bg-top: #f7d9c6;
       --bg-mid: #fbe7da;
@@ -60,19 +59,19 @@
     body.rec .cursor { width: 50px; height: 50px; margin: -25px 0 0 -25px; }
 
     /* --- PORTAL REVERIE INTRO --- */
-        .reverie-video {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; object-position: center;
-      transform: translate3d(0, 0, 0) scale(1.01);
-      backface-visibility: hidden;
-      will-change: transform;
-      opacity: 1;
-      pointer-events: none;
+    .reverie-intro {
+      position: fixed; inset: 0; z-index: 9990;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      background: #18121c;
+      overflow: hidden;
+      will-change: clip-path, opacity;
+      transition: clip-path 1.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.15s ease;
+      clip-path: circle(85% at 50% 50%);
     }
     .reverie-video {
       position: absolute; inset: 0; width: 100%; height: 100%;
       object-fit: cover; object-position: center;
-      filter: brightness(0.62) saturate(1.15);
+      filter: brightness(0.68) saturate(1.12);
       transform: translate3d(0, 0, 0) scale(1.01);
       backface-visibility: hidden;
       will-change: transform;
@@ -625,8 +624,11 @@
     /* PRINT / PDF REPORT VIEW (HIDDEN ON SCREEN, SYNCED WITH WEB) */
     .print-report { display: none; }
 
-        @media print {
-      @page { size: A4 portrait; margin: 12mm; }
+    @media print {
+      @page {
+        size: A4;
+        margin: 12mm;
+      }
       html, body {
         background: #fdf0e7 !important;
         color: #1d1a1c !important;
@@ -635,97 +637,148 @@
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
-      .cursor, .mist-band, .reverie-intro, .nav, .hero, .section-shell, .detail {
+      /* Hide sticky navigation, interactive controls, intro, cursor, hero & screen detail layers */
+      .cursor, .mist-band, .reverie-intro, .nav, .hero, .section-shell, .detail,
+      .heart-btn, .pill-btn, .visitors-btn, .d-pdf-toggle, .d-nav-bar, .head-actions {
         display: none !important;
       }
       .print-report {
         display: block !important;
         font-family: 'Be Vietnam Pro', sans-serif;
         color: #1d1a1c;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .pr-top-banner {
+        display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+        background: #1d3c45 !important; color: #fff !important;
+        padding: 8px 14px; border-radius: 10px; margin-bottom: 12px;
+        font-size: 11px; font-weight: 600;
+        break-inside: avoid; page-break-inside: avoid;
       }
       .pr-hero {
         position: relative;
-        height: 220px;
+        height: 215px;
         border-radius: 16px;
         overflow: hidden;
-        margin-bottom: 18px;
-        background: #18121c;
-        break-inside: avoid;
+        margin-bottom: 16px;
+        background: #18121c !important;
+        border: 1px solid rgba(255,255,255,0.6);
+        break-inside: avoid; page-break-inside: avoid;
       }
       .pr-hero img {
         width: 100%; height: 100%; object-fit: cover; object-position: center;
+        break-inside: avoid; page-break-inside: avoid;
       }
       .pr-hero-overlay {
         position: absolute; inset: 0;
-        background: linear-gradient(180deg, rgba(24,18,28,0.35) 0%, rgba(24,18,28,0.78) 100%);
+        background: linear-gradient(180deg, rgba(24,18,28,0.35) 0%, rgba(24,18,28,0.82) 100%) !important;
         display: flex; flex-direction: column; justify-content: flex-end;
-        padding: 20px 24px; color: #fff;
+        padding: 18px 22px; color: #fff !important;
       }
       .pr-hero-title {
         font-family: 'Playfair Display', serif;
-        font-size: 32px; font-weight: 600; line-height: 1.08;
+        font-size: 30px; font-weight: 600; line-height: 1.08; color: #fff !important;
       }
-      .pr-hero-sub { font-size: 12px; opacity: 0.92; margin-top: 6px; }
+      .pr-hero-sub { font-size: 11.5px; opacity: 0.95; margin-top: 5px; color: #f7d9c6 !important; }
       .pr-profile-box {
         display: grid; grid-template-columns: 84px 1.3fr 1fr; gap: 14px; align-items: center;
-        background: #fff; border: 1px solid #e7d7cc; border-radius: 14px;
-        padding: 14px 16px; margin-bottom: 18px; break-inside: avoid;
+        background: rgba(255,255,255,0.92) !important; border: 1px solid #e7d7cc; border-radius: 14px;
+        padding: 14px 16px; margin-bottom: 16px;
+        break-inside: avoid; page-break-inside: avoid;
       }
       .pr-avatar {
         width: 84px; height: 84px; border-radius: 14px; object-fit: cover; object-position: center top;
         border: 2px solid #f7d9c6;
+        break-inside: avoid; page-break-inside: avoid;
       }
       .pr-quote-box {
-        background: #fdf6f1; border-left: 3px solid #f39419; border-radius: 8px;
-        padding: 10px 12px; font-size: 12px;
+        background: #fdf6f1 !important; border-left: 3.5px solid #f39419; border-radius: 8px;
+        padding: 10px 12px; font-size: 11.5px;
+        break-inside: avoid; page-break-inside: avoid;
       }
-      .pr-section { margin-bottom: 18px; break-inside: avoid; }
+      .pr-section {
+        margin-bottom: 18px;
+        break-inside: avoid; page-break-inside: avoid;
+      }
       .pr-sec-title {
         font-family: 'Playfair Display', serif;
-        font-size: 18px; color: #162328;
+        font-size: 18px; color: #162328 !important;
         border-left: 4px solid #d97757; padding-left: 10px; margin-bottom: 10px;
+        break-inside: avoid; page-break-inside: avoid;
       }
       .pr-gallery-6 {
         display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
-        margin-bottom: 14px; break-inside: avoid;
+        margin-bottom: 14px;
+        break-inside: avoid; page-break-inside: avoid;
       }
       .pr-thumb-card {
         position: relative; height: 118px; border-radius: 10px; overflow: hidden;
-        background: #2c2228; border: 1px solid #e2e6e8;
+        background: #2c2228 !important; border: 1px solid #e2e6e8;
+        break-inside: avoid; page-break-inside: avoid;
       }
-      .pr-thumb-card img { width: 100%; height: 100%; object-fit: cover; }
+      .pr-thumb-card img {
+        width: 100%; height: 100%; object-fit: cover;
+        break-inside: avoid; page-break-inside: avoid;
+      }
       .pr-thumb-cap {
         position: absolute; inset: 0;
-        background: linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.82) 100%);
-        color: #fff; padding: 8px; display: flex; flex-direction: column; justify-content: flex-end;
+        background: linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.84) 100%) !important;
+        color: #fff !important; padding: 8px; display: flex; flex-direction: column; justify-content: flex-end;
         font-size: 10.5px; line-height: 1.25;
       }
       .pr-card {
-        background: #fff; border: 1px solid #e2e6e8; border-radius: 12px;
-        padding: 12px 14px; margin-bottom: 12px; break-inside: avoid;
+        background: #ffffff !important; border: 1px solid #dfd7d0; border-radius: 12px;
+        padding: 13px 15px; margin-bottom: 14px;
+        break-inside: avoid; page-break-inside: avoid;
       }
-      .pr-card-head { font-size: 14.5px; font-weight: 700; color: #1d3c45; margin-bottom: 3px; }
-      .pr-card-sub { font-size: 11.5px; color: #5c5156; margin-bottom: 6px; }
-      .pr-obj { font-size: 12px; margin-bottom: 6px; line-height: 1.48; }
-      .pr-table { width: 100%; border-collapse: collapse; font-size: 11.2px; margin-top: 6px; }
+      .pr-card-head { font-size: 14.5px; font-weight: 700; color: #1d3c45 !important; margin-bottom: 3px; }
+      .pr-card-sub { font-size: 11px; color: #5c5156 !important; margin-bottom: 6px; }
+      .pr-obj { font-size: 11.8px; margin-bottom: 6px; line-height: 1.48; }
+      .pr-table { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 6px; }
+      .pr-table tr { break-inside: avoid; page-break-inside: avoid; }
       .pr-table th, .pr-table td { border: 1px solid #d5dce0; padding: 6px 8px; text-align: left; vertical-align: top; }
-      .pr-table th { background: #1d3c45; color: #fff; font-weight: 600; }
-      .pr-note { font-size: 11.5px; color: #3a4549; margin-top: 6px; line-height: 1.45; }
-      .pr-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-      .pr-mini { background: #fff; border: 1px solid #e2e6e8; border-radius: 9px; padding: 9px 11px; font-size: 11.5px; break-inside: avoid; }
+      .pr-table th { background: #1d3c45 !important; color: #fff !important; font-weight: 600; }
+      .pr-pdf-expanded {
+        margin-top: 8px; background: #fcfaf7 !important; border: 1px solid #e5d8c8;
+        border-radius: 8px; padding: 8px 10px; font-size: 10.8px; color: #162328 !important;
+        break-inside: avoid; page-break-inside: avoid;
+      }
+      .pr-note { font-size: 11.3px; color: #3a4549 !important; margin-top: 6px; line-height: 1.45; }
+      .pr-grid-2 {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+        break-inside: avoid; page-break-inside: avoid;
+      }
+      .pr-mini {
+        background: #ffffff !important; border: 1px solid #e2e6e8; border-radius: 9px;
+        padding: 9px 11px; font-size: 11.3px;
+        break-inside: avoid; page-break-inside: avoid;
+      }
       .pr-evidence {
-        display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; break-inside: avoid;
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px;
+        break-inside: avoid; page-break-inside: avoid;
       }
       .pr-evidence img {
         width: 100%; height: 110px; object-fit: cover; border-radius: 10px; border: 1px solid #e2e6e8;
+        break-inside: avoid; page-break-inside: avoid;
       }
       .pr-chain {
-        display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 10px 0; break-inside: avoid;
+        display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 10px 0;
+        break-inside: avoid; page-break-inside: avoid;
       }
       .pr-chain div {
-        background: #fff; border: 1px solid #e2e6e8; border-radius: 8px; padding: 7px; font-size: 10px; line-height: 1.3;
+        background: #ffffff !important; border: 1px solid #e2e6e8; border-radius: 8px;
+        padding: 7px; font-size: 10px; line-height: 1.3;
+        break-inside: avoid; page-break-inside: avoid;
+      }
+      .pr-footer-bar {
+        margin-top: 14px; padding-top: 10px; border-top: 1.5px solid #1d3c45;
+        display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+        font-size: 10.5px; color: #5c5156 !important;
+        break-inside: avoid; page-break-inside: avoid;
       }
     }
+
     @media (max-width: 1000px) {
       .nav-links, .host-link { display: none; }
       .grid { grid-template-columns: repeat(2, 1fr); }
@@ -1202,7 +1255,7 @@
     document.addEventListener("mouseout", e => { if (e.target.closest("a,button,input,.card,.thumb,.search-field,.pop-opt,.reverie-btn")) cursor.classList.remove("hover"); });
 
     // REVERIE INTRO LOGIC (INSTANT SMOOTH PLAYBACK)
-        (function initReverieIntro() {
+    (function initReverieIntro() {
       const intro = document.getElementById("reverieIntro");
       const skipBtn = document.getElementById("skipIntroBtn");
       const hero = document.getElementById("hero");
@@ -1233,7 +1286,7 @@
       skipBtn.addEventListener("click", exitIntro);
       setTimeout(exitIntro, isReduced ? 450 : 4800);
     })();
-    
+
     // HERO SLIDER
     let activeSlide = 0, wiping = false, wipeTimer = null;
     const slides = [...document.querySelectorAll(".slide")];
@@ -1335,11 +1388,16 @@
     let filterScope = "all", filterCourse = "all", filterFormat = "detail";
     function closePops() { document.querySelectorAll(".popover").forEach(p => p.classList.remove("open")); }
 
+    function triggerFullPrintExport() {
+      closeDetail();
+      buildSyncedPrintReport(true);
+      window.print();
+    }
+
     function applyFormatNavigation() {
       closeDetail();
       if (filterFormat === "pdf") {
-        buildSyncedPrintReport();
-        window.print();
+        triggerFullPrintExport();
       } else {
         document.getElementById("stays").scrollIntoView({ behavior: "smooth" });
       }
@@ -1460,26 +1518,43 @@
     }
     renderCards();
 
-    // SYNCED PRINT REPORT BUILDER (MATCHES WEB CONTENT)
-    function buildSyncedPrintReport() {
+    // SYNCED PRINT REPORT BUILDER — AUTO-EXPANDS ALL 6 LESSONS & PDF DETAILS
+    function buildSyncedPrintReport(includeAllSix = true) {
       const container = document.getElementById("printPrintPortfolio");
-      const activeLessons = getFilteredLessons();
+      const lessonsToPrint = includeAllSix ? LESSONS : getFilteredLessons();
+      const currentUrl = window.location.href;
 
-      const lessonsHtml = activeLessons.map(item => {
+      const galleryHtml = lessonsToPrint.map(item => `
+        <div class="pr-thumb-card">
+          <img src="${item.img}" alt="${item.title}" />
+          <div class="pr-thumb-cap">
+            <strong style="color:#f7d9c6;">${item.stop} · ${item.tag}</strong>
+            <span>Bài ${item.id}: ${item.title.split(": ")[1].split(" (")[0]}</span>
+          </div>
+        </div>
+      `).join("");
+
+      const lessonsHtml = lessonsToPrint.map(item => {
         const headHtml = item.tableHead.map(h => `<th>${h}</th>`).join("");
         const rowsHtml = item.tableRows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("");
+        const fullPdfLink = pdfUrl(item.pdf);
         return `
           <div class="pr-card">
             <div class="pr-card-head">${item.stop} · ${item.title}</div>
-            <div class="pr-card-sub">Chủ đề: ${item.tag} | Phạm vi: ${item.area} | Tệp gốc: ${item.pdf}</div>
-            <div class="pr-obj"><strong>Mục tiêu:</strong> ${item.objective}</div>
-            <div class="pr-obj">${item.secDesc}</div>
+            <div class="pr-card-sub">Chủ đề: ${item.tag} | Phạm vi: ${item.area}</div>
+            <div class="pr-obj"><strong>1. Mục tiêu bài tập:</strong> ${item.objective}</div>
+            <div class="pr-obj"><strong>2. Quá trình thực hiện &amp; nội dung chi tiết:</strong> ${item.secDesc}</div>
             <table class="pr-table">
               <thead><tr>${headHtml}</tr></thead>
               <tbody>${rowsHtml}</tbody>
             </table>
-            <div class="pr-note"><strong>Ghi nhớ:</strong> ${item.takeaway}</div>
-            <div class="pr-note"><strong>Vai trò kết nối:</strong> ${item.role}</div>
+            <div class="pr-note"><strong>Ghi nhớ trọng tâm:</strong> ${item.takeaway}</div>
+            <div class="pr-pdf-expanded">
+              <strong>3. Nội dung tệp .pdf đã làm (Đã mở rộng đầy đủ):</strong><br/>
+              Tệp đính kèm: <strong>${item.pdf}</strong><br/>
+              Liên kết tài liệu gốc: <span>${fullPdfLink}</span>
+            </div>
+            <div class="pr-note"><strong>Tổng kết &amp; Vai trò kết nối:</strong> ${item.role}</div>
           </div>
         `;
       }).join("");
@@ -1489,20 +1564,41 @@
       `).join("");
 
       container.innerHTML = `
-        <div class="pr-header">
-          <div class="pr-kicker">VNU1001 · Nhập môn Công nghệ số · QHX9 · Nhóm 27</div>
-          <h1 class="pr-title">Digital Portfolio VNU1001 — Phạm Thu Trâm</h1>
-          <div class="pr-meta">MSSV: 25031726 · Ngành Quản trị Dịch vụ Du lịch và Lữ hành · Trường ĐH Khoa học Xã hội và Nhân văn – ĐHQGHN</div>
+        <div class="pr-top-banner">
+          <span>Sinh viên: Phạm Thu Trâm — MSSV: 25031726 · VNU1001</span>
+          <span>URL: ${currentUrl}</span>
+        </div>
+
+        <div class="pr-hero">
+          <img src="https://raw.githubusercontent.com/pttbau/digitalportolio/main/assets/1798092518711_2140078482288364474_1812716704907940897_277f9e0076d4c48a781c92b240ddf90c.jpg" alt="Hành trình Việt Nam" />
+          <div class="pr-hero-overlay">
+            <div style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#f7d9c6;font-weight:700;">VNU1001 · Nhập môn Công nghệ số · QHX9 · Nhóm 27</div>
+            <div class="pr-hero-title">HÀNH TRÌNH VIỆT NAM</div>
+            <div class="pr-hero-sub">Digital Portfolio — Phạm Thu Trâm (MSSV: 25031726) · Ngành Quản trị Dịch vụ Du lịch và Lữ hành · ĐH KHXH&amp;NV – ĐHQGHN</div>
+          </div>
+        </div>
+
+        <div class="pr-profile-box">
+          <img class="pr-avatar" src="https://raw.githubusercontent.com/pttbau/digitalportolio/main/assets/1798092574395_2140078482288364474_1812716704907940897_cf32a10cb72c50138a735bcb62cf3d17.jpg" alt="Phạm Thu Trâm" />
+          <div>
+            <div style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#8a7f83;font-weight:700;">MSSV: 25031726 · VNU1001 (3 tín chỉ)</div>
+            <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:600;margin:2px 0;">Phạm Thu Trâm</div>
+            <div style="font-size:11.5px;color:#5c5156;line-height:1.45;">Sinh viên ngành Quản trị Dịch vụ Du lịch và Lữ hành, ĐH Khoa học Xã hội và Nhân văn – ĐHQGHN (QHX9, Nhóm 27). Lưu trữ đầy đủ 6 bài thực hành (1.4–6.4), dự án Tour 1 ngày ở Hồ Gươm và định hướng ứng dụng AI có trách nhiệm.</div>
+          </div>
+          <div class="pr-quote-box">
+            <div style="font-size:10px;text-transform:uppercase;color:#8a7f83;font-weight:700;">Châm ngôn sống</div>
+            <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:14px;margin:3px 0;">“Biết ơn hiện tại, đón nhận tương lai.”</div>
+            <div style="font-size:10.5px;color:#5c5156;"><strong>Sở thích:</strong> Du lịch, khám phá địa điểm mới, nghe nhạc Pop/Acoustic và chơi game chiến thuật nhẹ.</div>
+          </div>
         </div>
 
         <div class="pr-section">
-          <h2 class="pr-sec-title">I. Hồ sơ sinh viên &amp; Châm ngôn</h2>
-          <p class="pr-obj">Sinh viên ngành Quản trị Dịch vụ Du lịch và Lữ hành, Trường Đại học Khoa học Xã hội và Nhân văn – ĐHQGHN (QHX9, Nhóm 27). Lưu trữ 6 bài thực hành (1.4–6.4), dự án Tour 1 ngày ở Hồ Gươm và định hướng ứng dụng AI có trách nhiệm.</p>
-          <p class="pr-obj"><strong>Châm ngôn sống:</strong> “Biết ơn hiện tại, đón nhận tương lai.” · <strong>Sở thích:</strong> Du lịch, khám phá những địa điểm mới và tìm kiếm các trải nghiệm sống thú vị; nghe nhạc Pop/Acoustic và chơi game chiến thuật nhẹ.</p>
+          <h2 class="pr-sec-title">I. Tổng quan Danh mục Thực hành (${lessonsToPrint.length} bài)</h2>
+          <div class="pr-gallery-6">${galleryHtml}</div>
         </div>
 
         <div class="pr-section">
-          <h2 class="pr-sec-title">II. Chi tiết các bài thực hành VNU1001 (${activeLessons.length} bài đang hiển thị trên web)</h2>
+          <h2 class="pr-sec-title">II. Chi tiết đầy đủ 6 bài thực hành VNU1001 (1.4–6.4)</h2>
           ${lessonsHtml}
         </div>
 
@@ -1512,19 +1608,42 @@
         </div>
 
         <div class="pr-section">
-          <h2 class="pr-sec-title">IV. Tổng kết &amp; Định hướng</h2>
-          <p class="pr-obj"><strong>Chuỗi giá trị 6 tầng khép kín:</strong> (1.4) Hạ tầng tệp &amp; File Explorer → (2.4) Dữ liệu Du lịch bền vững → (3.4) Prompt AI chuẩn cấu trúc → (4.4) Tour Hồ Gươm · Nhóm 27 → (5.4) Infographic Travel Green → (6.4) Liêm chính &amp; 4 bước kiểm chứng.</p>
-          <p class="pr-obj"><strong>Định hướng:</strong> Vận dụng kỹ năng số trong nghiên cứu và thiết kế tour du lịch; duy trì kiểm chứng 4 bước và khai báo AI minh bạch; hoàn thiện hồ sơ năng lực dài hạn.</p>
-          <p class="pr-obj"><strong>Tuyên ngôn liêm chính học thuật:</strong> “Dùng AI để học tốt hơn, không dùng AI để giả vờ đã học — AI hỗ trợ tư duy, không thay thế người học.”</p>
+          <h2 class="pr-sec-title">IV. Chuỗi giá trị 6 tầng, Định hướng &amp; Minh chứng hành trình</h2>
+          <div class="pr-chain">
+            <div><strong>BƯỚC 1 · 1.4</strong><br/>Hạ tầng tệp &amp; File Explorer</div>
+            <div><strong>BƯỚC 2 · 2.4</strong><br/>Dữ liệu Du lịch bền vững</div>
+            <div><strong>BƯỚC 3 · 3.4</strong><br/>Prompt AI chuẩn cấu trúc</div>
+            <div><strong>BƯỚC 4 · 4.4</strong><br/>Tour Hồ Gươm · Nhóm 27</div>
+            <div><strong>BƯỚC 5 · 5.4</strong><br/>Infographic Travel Green</div>
+            <div><strong>BƯỚC 6 · 6.4</strong><br/>Liêm chính &amp; 4 bước kiểm chứng</div>
+          </div>
+          <div class="pr-note"><strong>Định hướng 1:</strong> Kỹ năng số chuyên ngành — ứng dụng AI nghiên cứu thị trường và thiết kế tour cộng đồng.</div>
+          <div class="pr-note"><strong>Định hướng 2:</strong> Phản biện &amp; liêm chính — duy trì kiểm chứng 4 bước và khai báo AI minh bạch.</div>
+          <div class="pr-note"><strong>Định hướng 3:</strong> Hoàn thiện dài hạn — bổ sung dự án thực tế và lưu trữ PDF gốc từng bài.</div>
+          <div class="pr-quote-box" style="margin-top:8px;">
+            <em>“Dùng AI để học tốt hơn, không dùng AI để giả vờ đã học — AI hỗ trợ tư duy, không thay thế người học.”</em>
+            <div style="font-size:10.5px;color:#5c5156;">Tuyên ngôn liêm chính học thuật · Phạm Thu Trâm</div>
+          </div>
+          <div class="pr-evidence">
+            <img src="https://raw.githubusercontent.com/pttbau/digitalportolio/main/assets/1798092574449_2140078482288364474_1812716704907940897_467a9562f073a67098c2f477331f0069.jpg" alt="Cầu Rồng Đà Nẵng" />
+            <img src="https://raw.githubusercontent.com/pttbau/digitalportolio/main/assets/1798092574458_2140078482288364474_1812716704907940897_3e9e75c2afd46e1b39ad2e767c18df1b.jpg" alt="Phố đèn lồng Hội An" />
+            <img src="https://raw.githubusercontent.com/pttbau/digitalportolio/main/assets/1798092574469_2140078482288364474_1812716704907940897_2fccafc1c6606f30e54bf41a5ec00036.jpg" alt="Thuyền thúng sông nước" />
+          </div>
+        </div>
+
+        <div class="pr-footer-bar">
+          <span>Phạm Thu Trâm — MSSV: 25031726 · Ngành Quản trị Dịch vụ Du lịch và Lữ hành (USSH – ĐHQGHN)</span>
+          <span>Nguồn: ${currentUrl}</span>
         </div>
       `;
     }
 
     document.getElementById("exportSyncedPdfBtn").onclick = () => {
-      buildSyncedPrintReport();
-      window.print();
+      triggerFullPrintExport();
     };
-    window.addEventListener("beforeprint", buildSyncedPrintReport);
+    window.addEventListener("beforeprint", () => {
+      buildSyncedPrintReport(true);
+    });
 
     // DETAIL VIEW
     const detail = document.getElementById("detailView");
