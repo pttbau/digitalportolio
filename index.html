@@ -7,7 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
-  <style>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="preload" as="video" href="https://raw.githubusercontent.com/pttbau/digitalportolio/main/assets/202612241504.mp4" type="video/mp4" />
+<style>
     :root {
       --bg-top: #f7d9c6;
       --bg-mid: #fbe7da;
@@ -58,14 +60,14 @@
     body.rec .cursor { width: 50px; height: 50px; margin: -25px 0 0 -25px; }
 
     /* --- PORTAL REVERIE INTRO --- */
-    .reverie-intro {
-      position: fixed; inset: 0; z-index: 9990;
-      display: flex; flex-direction: column; justify-content: center; align-items: center;
-      background: #18121c;
-      overflow: hidden;
-      will-change: clip-path, opacity;
-      transition: clip-path 1.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.15s ease;
-      clip-path: circle(85% at 50% 50%);
+        .reverie-video {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      transform: translate3d(0, 0, 0) scale(1.01);
+      backface-visibility: hidden;
+      will-change: transform;
+      opacity: 1;
+      pointer-events: none;
     }
     .reverie-video {
       position: absolute; inset: 0; width: 100%; height: 100%;
@@ -623,15 +625,15 @@
     /* PRINT / PDF REPORT VIEW (HIDDEN ON SCREEN, SYNCED WITH WEB) */
     .print-report { display: none; }
 
-    @media print {
-      @page { size: A4 portrait; margin: 14mm; }
+        @media print {
+      @page { size: A4 portrait; margin: 12mm; }
       html, body {
-        background: #fff !important;
+        background: #fdf0e7 !important;
         color: #1d1a1c !important;
         overflow: visible !important;
         cursor: auto !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
       .cursor, .mist-band, .reverie-intro, .nav, .hero, .section-shell, .detail {
         display: none !important;
@@ -641,56 +643,89 @@
         font-family: 'Be Vietnam Pro', sans-serif;
         color: #1d1a1c;
       }
-      .pr-header {
-        border-bottom: 2px solid #1d3c45;
-        padding-bottom: 12px;
+      .pr-hero {
+        position: relative;
+        height: 220px;
+        border-radius: 16px;
+        overflow: hidden;
         margin-bottom: 18px;
+        background: #18121c;
         break-inside: avoid;
       }
-      .pr-kicker {
-        font-size: 11px;
-        text-transform: uppercase;
-        letter-spacing: .08em;
-        color: #5c5156;
-        font-weight: 700;
+      .pr-hero img {
+        width: 100%; height: 100%; object-fit: cover; object-position: center;
       }
-      .pr-title {
+      .pr-hero-overlay {
+        position: absolute; inset: 0;
+        background: linear-gradient(180deg, rgba(24,18,28,0.35) 0%, rgba(24,18,28,0.78) 100%);
+        display: flex; flex-direction: column; justify-content: flex-end;
+        padding: 20px 24px; color: #fff;
+      }
+      .pr-hero-title {
         font-family: 'Playfair Display', serif;
-        font-size: 26px;
-        color: #162328;
-        margin: 4px 0;
+        font-size: 32px; font-weight: 600; line-height: 1.08;
       }
-      .pr-meta { font-size: 12.5px; color: #5c5156; }
-      .pr-section {
-        margin-bottom: 22px;
-        break-inside: avoid;
+      .pr-hero-sub { font-size: 12px; opacity: 0.92; margin-top: 6px; }
+      .pr-profile-box {
+        display: grid; grid-template-columns: 84px 1.3fr 1fr; gap: 14px; align-items: center;
+        background: #fff; border: 1px solid #e7d7cc; border-radius: 14px;
+        padding: 14px 16px; margin-bottom: 18px; break-inside: avoid;
       }
+      .pr-avatar {
+        width: 84px; height: 84px; border-radius: 14px; object-fit: cover; object-position: center top;
+        border: 2px solid #f7d9c6;
+      }
+      .pr-quote-box {
+        background: #fdf6f1; border-left: 3px solid #f39419; border-radius: 8px;
+        padding: 10px 12px; font-size: 12px;
+      }
+      .pr-section { margin-bottom: 18px; break-inside: avoid; }
       .pr-sec-title {
         font-family: 'Playfair Display', serif;
-        font-size: 19px;
-        color: #162328;
-        border-left: 4px solid #d97757;
-        padding-left: 10px;
-        margin-bottom: 10px;
+        font-size: 18px; color: #162328;
+        border-left: 4px solid #d97757; padding-left: 10px; margin-bottom: 10px;
+      }
+      .pr-gallery-6 {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+        margin-bottom: 14px; break-inside: avoid;
+      }
+      .pr-thumb-card {
+        position: relative; height: 118px; border-radius: 10px; overflow: hidden;
+        background: #2c2228; border: 1px solid #e2e6e8;
+      }
+      .pr-thumb-card img { width: 100%; height: 100%; object-fit: cover; }
+      .pr-thumb-cap {
+        position: absolute; inset: 0;
+        background: linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.82) 100%);
+        color: #fff; padding: 8px; display: flex; flex-direction: column; justify-content: flex-end;
+        font-size: 10.5px; line-height: 1.25;
       }
       .pr-card {
-        border: 1px solid #e2e6e8;
-        border-radius: 12px;
-        padding: 14px 16px;
-        margin-bottom: 14px;
-        break-inside: avoid;
+        background: #fff; border: 1px solid #e2e6e8; border-radius: 12px;
+        padding: 12px 14px; margin-bottom: 12px; break-inside: avoid;
       }
-      .pr-card-head { font-size: 15px; font-weight: 700; color: #1d3c45; margin-bottom: 4px; }
-      .pr-card-sub { font-size: 12px; color: #5c5156; margin-bottom: 8px; }
-      .pr-obj { font-size: 13px; margin-bottom: 8px; line-height: 1.5; }
-      .pr-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 6px; }
-      .pr-table th, .pr-table td { border: 1px solid #d5dce0; padding: 7px 9px; text-align: left; vertical-align: top; }
-      .pr-table th { background: #eef3f4; color: #162328; font-weight: 700; }
-      .pr-note { font-size: 12.5px; color: #3a4549; margin-top: 8px; line-height: 1.5; }
-      .pr-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-      .pr-mini { border: 1px solid #e2e6e8; border-radius: 10px; padding: 10px 12px; font-size: 12.5px; break-inside: avoid; }
+      .pr-card-head { font-size: 14.5px; font-weight: 700; color: #1d3c45; margin-bottom: 3px; }
+      .pr-card-sub { font-size: 11.5px; color: #5c5156; margin-bottom: 6px; }
+      .pr-obj { font-size: 12px; margin-bottom: 6px; line-height: 1.48; }
+      .pr-table { width: 100%; border-collapse: collapse; font-size: 11.2px; margin-top: 6px; }
+      .pr-table th, .pr-table td { border: 1px solid #d5dce0; padding: 6px 8px; text-align: left; vertical-align: top; }
+      .pr-table th { background: #1d3c45; color: #fff; font-weight: 600; }
+      .pr-note { font-size: 11.5px; color: #3a4549; margin-top: 6px; line-height: 1.45; }
+      .pr-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .pr-mini { background: #fff; border: 1px solid #e2e6e8; border-radius: 9px; padding: 9px 11px; font-size: 11.5px; break-inside: avoid; }
+      .pr-evidence {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; break-inside: avoid;
+      }
+      .pr-evidence img {
+        width: 100%; height: 110px; object-fit: cover; border-radius: 10px; border: 1px solid #e2e6e8;
+      }
+      .pr-chain {
+        display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 10px 0; break-inside: avoid;
+      }
+      .pr-chain div {
+        background: #fff; border: 1px solid #e2e6e8; border-radius: 8px; padding: 7px; font-size: 10px; line-height: 1.3;
+      }
     }
-
     @media (max-width: 1000px) {
       .nav-links, .host-link { display: none; }
       .grid { grid-template-columns: repeat(2, 1fr); }
@@ -1167,7 +1202,7 @@
     document.addEventListener("mouseout", e => { if (e.target.closest("a,button,input,.card,.thumb,.search-field,.pop-opt,.reverie-btn")) cursor.classList.remove("hover"); });
 
     // REVERIE INTRO LOGIC (INSTANT SMOOTH PLAYBACK)
-    (function initReverieIntro() {
+        (function initReverieIntro() {
       const intro = document.getElementById("reverieIntro");
       const skipBtn = document.getElementById("skipIntroBtn");
       const hero = document.getElementById("hero");
@@ -1178,15 +1213,8 @@
       if (introVideo) {
         introVideo.muted = true;
         introVideo.defaultMuted = true;
-        introVideo.load();
-        const tryPlay = () => {
-          const p = introVideo.play();
-          if (p && typeof p.catch === "function") p.catch(() => {});
-        };
-        tryPlay();
-        introVideo.addEventListener("loadedmetadata", tryPlay, { once: true });
-        introVideo.addEventListener("loadeddata", tryPlay, { once: true });
-        introVideo.addEventListener("canplay", tryPlay, { once: true });
+        const p = introVideo.play();
+        if (p && typeof p.catch === "function") p.catch(() => {});
       }
 
       function exitIntro() {
@@ -1205,7 +1233,7 @@
       skipBtn.addEventListener("click", exitIntro);
       setTimeout(exitIntro, isReduced ? 450 : 4800);
     })();
-
+    
     // HERO SLIDER
     let activeSlide = 0, wiping = false, wipeTimer = null;
     const slides = [...document.querySelectorAll(".slide")];
