@@ -1419,7 +1419,7 @@
         } catch (error) {
           playing = false;
           updateControls();
-          setStatus("Chưa có tệp nhạc. Cần thêm MP3 vào assets/music/");
+          setStatus("Trình duyệt chặn tự phát · Chạm vào trang để bật nhạc");
         }
       }
       function pause() {
@@ -1458,9 +1458,20 @@
         });
       });
 
-      // Expose only the start method for the existing intro button's user gesture.
+      // Expose controls, attempt autoplay on page load, and retry on the first
+      // meaningful user gesture if the browser blocks audible autoplay.
       window.portfolioMusic = { start, pause };
+      document.addEventListener("pointerdown", event => {
+        if (event.target.closest("#musicPlayer")) return;
+        start();
+      }, { once: true, capture: true });
+      document.addEventListener("keydown", () => start(), { once: true });
+      volume.addEventListener("pointerdown", () => {
+        if (!playing) start();
+      }, { once: true });
       updateControls();
+      setStatus("Đang khởi động nhạc nền…");
+      start();
     })();
 
     // REVERIE INTRO LOGIC (INSTANT SMOOTH PLAYBACK)
