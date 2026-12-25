@@ -654,7 +654,7 @@
     @media print {
       @page {
         size: A4;
-        margin: 12mm;
+        margin: 9mm 10mm;
       }
       html, body {
         background: #fdf0e7 !important;
@@ -673,6 +673,7 @@
         display: block !important;
         font-family: 'Be Vietnam Pro', sans-serif;
         color: #1d1a1c;
+        font-size: 12px; line-height: 1.5;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
@@ -725,8 +726,8 @@
         break-inside: avoid; page-break-inside: avoid;
       }
       .pr-section {
-        margin-bottom: 18px;
-        break-inside: avoid; page-break-inside: avoid;
+        margin-bottom: 14px;
+        break-inside: auto; page-break-inside: auto;
       }
       .pr-sec-title {
         font-family: 'Playfair Display', serif;
@@ -736,11 +737,11 @@
       }
       .pr-gallery-6 {
         display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
-        margin-bottom: 14px;
-        break-inside: avoid; page-break-inside: avoid;
+        margin-bottom: 12px;
+        break-inside: auto; page-break-inside: auto;
       }
       .pr-thumb-card {
-        position: relative; height: 118px; border-radius: 10px; overflow: hidden;
+        position: relative; height: 132px; border-radius: 10px; overflow: hidden;
         background: #2c2228 !important; border: 1px solid #e2e6e8;
         break-inside: avoid; page-break-inside: avoid;
       }
@@ -752,33 +753,33 @@
         position: absolute; inset: 0;
         background: linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.84) 100%) !important;
         color: #fff !important; padding: 8px; display: flex; flex-direction: column; justify-content: flex-end;
-        font-size: 10.5px; line-height: 1.25;
+        font-size: 11.5px; line-height: 1.35;
       }
       .pr-card {
         background: #ffffff !important; border: 1px solid #dfd7d0; border-radius: 12px;
-        padding: 13px 15px; margin-bottom: 14px;
+        padding: 12px 14px; margin-bottom: 11px;
         break-inside: avoid; page-break-inside: avoid;
       }
-      .pr-card-head { font-size: 14.5px; font-weight: 700; color: #1d3c45 !important; margin-bottom: 3px; }
-      .pr-card-sub { font-size: 11px; color: #5c5156 !important; margin-bottom: 6px; }
-      .pr-obj { font-size: 11.8px; margin-bottom: 6px; line-height: 1.48; }
-      .pr-table { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 6px; }
+       .pr-card-head { font-size: 15.5px; font-weight: 700; color: #1d3c45 !important; margin-bottom: 3px; }
+       .pr-card-sub { font-size: 12px; color: #5c5156 !important; margin-bottom: 6px; }
+       .pr-obj { font-size: 12.6px; margin-bottom: 7px; line-height: 1.52; }
+       .pr-table { width: 100%; border-collapse: collapse; font-size: 11.8px; margin-top: 7px; }
       .pr-table tr { break-inside: avoid; page-break-inside: avoid; }
-      .pr-table th, .pr-table td { border: 1px solid #d5dce0; padding: 6px 8px; text-align: left; vertical-align: top; }
+      .pr-table th, .pr-table td { border: 1px solid #d5dce0; padding: 7px 8px; text-align: left; vertical-align: top; line-height: 1.4; }
       .pr-table th { background: #1d3c45 !important; color: #fff !important; font-weight: 600; }
       .pr-pdf-expanded {
         margin-top: 8px; background: #fcfaf7 !important; border: 1px solid #e5d8c8;
-        border-radius: 8px; padding: 8px 10px; font-size: 10.8px; color: #162328 !important;
+        border-radius: 8px; padding: 9px 11px; font-size: 11.6px; line-height: 1.45; color: #162328 !important;
         break-inside: avoid; page-break-inside: avoid;
       }
-      .pr-note { font-size: 11.3px; color: #3a4549 !important; margin-top: 6px; line-height: 1.45; }
+       .pr-note { font-size: 12px; color: #3a4549 !important; margin-top: 7px; line-height: 1.5; }
       .pr-grid-2 {
         display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
         break-inside: avoid; page-break-inside: avoid;
       }
       .pr-mini {
         background: #ffffff !important; border: 1px solid #e2e6e8; border-radius: 9px;
-        padding: 9px 11px; font-size: 11.3px;
+        padding: 10px 12px; font-size: 11.8px; line-height: 1.45;
         break-inside: avoid; page-break-inside: avoid;
       }
       .pr-evidence {
@@ -795,9 +796,34 @@
       }
       .pr-chain div {
         background: #ffffff !important; border: 1px solid #e2e6e8; border-radius: 8px;
-        padding: 7px; font-size: 10px; line-height: 1.3;
+        padding: 8px; font-size: 10.8px; line-height: 1.4;
         break-inside: avoid; page-break-inside: avoid;
       }
+
+      .pr-summary-section { margin-top: 8px; }
+      .pr-summary-block {
+        background: #fff !important; border: 1px solid #e5ddd6;
+        border-left: 3px solid #d97757; border-radius: 8px;
+        padding: 9px 12px; margin: 0 0 9px;
+        break-inside: avoid; page-break-inside: avoid;
+      }
+      .pr-summary-block h3 {
+        margin: 0 0 5px; color: #1d3c45 !important;
+        font-size: 13px; line-height: 1.35;
+      }
+      .pr-summary-block p, .pr-summary-block li {
+        margin: 0; color: #303438 !important;
+        font-size: 11.8px; line-height: 1.5;
+      }
+      .pr-summary-block ul { margin: 5px 0 0; padding-left: 18px; }
+      .pr-summary-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+      .pr-summary-table th, .pr-summary-table td {
+        border: 1px solid #e1d9d2; padding: 7px 8px;
+        text-align: left; vertical-align: top; line-height: 1.45;
+      }
+      .pr-summary-table th { background: #f3e8df !important; color: #1d3c45 !important; }
+      .pr-summary-highlight { background: #fcf6f0 !important; }
+
       .pr-footer-bar {
         margin-top: 14px; padding-top: 10px; border-top: 1.5px solid #1d3c45;
         display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
@@ -1862,6 +1888,45 @@
             <img src="https://raw.githubusercontent.com/pttbau/digitalportolio/main/assets/1798092574449_2140078482288364474_1812716704907940897_467a9562f073a67098c2f477331f0069.jpg" alt="Cầu Rồng Đà Nẵng" />
             <img src="https://raw.githubusercontent.com/pttbau/digitalportolio/main/assets/1798092574458_2140078482288364474_1812716704907940897_3e9e75c2afd46e1b39ad2e767c18df1b.jpg" alt="Phố đèn lồng Hội An" />
             <img src="https://raw.githubusercontent.com/pttbau/digitalportolio/main/assets/1798092574469_2140078482288364474_1812716704907940897_2fccafc1c6606f30e54bf41a5ec00036.jpg" alt="Thuyền thúng sông nước" />
+          </div>
+        </div>
+
+
+        <div class="pr-section pr-summary-section">
+          <h2 class="pr-sec-title">V. TỔNG KẾT – NHÌN LẠI HÀNH TRÌNH XÂY DỰNG PORTFOLIO</h2>
+
+          <div class="pr-summary-block">
+            <h3>3.1. Trải nghiệm và cảm nhận cá nhân</h3>
+            <p>Ban đầu, tôi xây dựng Portfolio với mong muốn có một không gian số để hệ thống hóa bài thực hành, lưu giữ sản phẩm học tập và giới thiệu hành trình phát triển của bản thân. Trong quá trình thực hiện, tôi lần lượt xác định định hướng nội dung, lựa chọn minh chứng, tổ chức hình ảnh, thiết kế giao diện và điều chỉnh cách trình bày để các phần liên kết thành một sản phẩm thống nhất. Qua đó, tôi nhận ra việc tạo Portfolio không đơn thuần là tập hợp tài liệu mà còn đòi hỏi tư duy chọn lọc, kể chuyện bằng nội dung và hình ảnh, cũng như khả năng nhìn sản phẩm từ góc độ người xem. Một Portfolio mang dấu ấn cá nhân giúp tôi nhìn rõ hơn những gì đã học, đã làm và những điều cần tiếp tục phát triển.</p>
+          </div>
+
+          <div class="pr-summary-block">
+            <h3>3.2. Kiến thức và kỹ năng thu nhận được</h3>
+            <ul>
+              <li><strong>Kiến thức chuyên môn:</strong> củng cố kiến thức học phần và biết cách hệ thống hóa kết quả thực hành thành các nhóm nội dung có mục tiêu, quy trình và minh chứng.</li>
+              <li><strong>Kỹ năng công nghệ số:</strong> thực hành quản lý tệp, tổ chức dữ liệu, xây dựng nội dung số, sử dụng công cụ trực tuyến và ứng dụng AI để hỗ trợ tìm hiểu, phát triển ý tưởng và xử lý công việc.</li>
+              <li><strong>Kỹ năng thiết kế và truyền thông:</strong> lựa chọn hình ảnh, sắp xếp bố cục, xây dựng cấu trúc website và chú ý hơn đến tính dễ đọc, khả năng điều hướng và trải nghiệm người dùng (UI/UX).</li>
+              <li><strong>Kỹ năng cá nhân:</strong> lập kế hoạch, tự học công cụ mới, quản lý thời gian, xử lý lỗi, rà soát kết quả và điều chỉnh sản phẩm qua nhiều lần thử nghiệm.</li>
+            </ul>
+            <p style="margin-top:6px;">Các kỹ năng trên được vận dụng qua sáu bài thực hành, sản phẩm Tour Hồ Gươm và quá trình xây dựng, hoàn thiện website Portfolio.</p>
+          </div>
+
+          <div class="pr-summary-block">
+            <h3>3.3. Những điểm tâm đắc và thách thức</h3>
+            <table class="pr-summary-table">
+              <thead><tr><th>Điểm tâm đắc</th><th>Thách thức</th></tr></thead>
+              <tbody>
+                <tr><td>Portfolio có định hướng riêng, kết nối bài thực hành với hành trình học tập và dấu ấn cá nhân.</td><td>Lựa chọn nội dung phù hợp, tránh dàn trải và bảo đảm cấu trúc nhất quán.</td></tr>
+                <tr><td>Các kiến thức được chuyển thành sản phẩm cụ thể, có hình ảnh và tài liệu làm minh chứng.</td><td>Làm quen với công cụ mới, xử lý lỗi hiển thị và tối ưu website trên các kích thước màn hình.</td></tr>
+                <tr><td>Có thể tiếp tục cập nhật, mở rộng và sử dụng Portfolio như hồ sơ học tập cá nhân.</td><td>Cân bằng giữa thẩm mỹ, tốc độ tải, khả năng đọc và việc xuất tài liệu PDF.</td></tr>
+              </tbody>
+            </table>
+            <p style="margin-top:7px;">Để giải quyết khó khăn, tôi chia công việc thành từng phần, kiểm tra nội dung và giao diện sau mỗi lần điều chỉnh, đối chiếu bản hiển thị với tài liệu gốc và ưu tiên giữ lại những nội dung có giá trị. Bài học quan trọng là cần có kế hoạch rõ ràng, kiểm chứng trước khi hoàn thiện và không xem một sản phẩm số là cố định: sản phẩm cần được rà soát, cập nhật và cải tiến liên tục.</p>
+          </div>
+
+          <div class="pr-summary-block pr-summary-highlight">
+            <h3>3.4. Đánh giá kết quả và định hướng phát triển</h3>
+            <p>So với mục tiêu ban đầu, Portfolio đã hình thành được cấu trúc để giới thiệu thông tin cá nhân, lưu trữ sáu bài thực hành, trình bày sản phẩm Tour Hồ Gươm và thể hiện định hướng ứng dụng công nghệ số. Giá trị nổi bật của sản phẩm là tập hợp được quá trình học tập vào một địa chỉ có thể truy cập, xem lại và tiếp tục bổ sung. Tuy nhiên, Portfolio vẫn cần được cập nhật thêm minh chứng từ trải nghiệm thực tế, rà soát nội dung và liên kết định kỳ, tối ưu khả năng truy cập trên thiết bị di động và tiếp tục cải thiện bố cục PDF. Trong thời gian tới, tôi sẽ bổ sung dự án mới, hình ảnh và kết quả thực hành có chọn lọc; hoàn thiện mô tả vai trò, quy trình và kết quả của từng sản phẩm; đồng thời duy trì việc kiểm chứng thông tin và sử dụng AI minh bạch, có trách nhiệm.</p>
           </div>
         </div>
 
